@@ -1,0 +1,258 @@
+{
+  "total_apps": 100,
+  "source_distribution": {
+    "composio_catalog": 61,
+    "web_research": 39
+  },
+  "source_percentages": {
+    "composio_catalog": 61.0,
+    "web_research": 39.0
+  },
+  "auth_distribution": [
+    {
+      "auth_method": "oauth2",
+      "count": 58,
+      "pct_of_apps": 58.0
+    },
+    {
+      "auth_method": "token",
+      "count": 53,
+      "pct_of_apps": 53.0
+    },
+    {
+      "auth_method": "api_key",
+      "count": 43,
+      "pct_of_apps": 43.0
+    },
+    {
+      "auth_method": "basic",
+      "count": 13,
+      "pct_of_apps": 13.0
+    },
+    {
+      "auth_method": "other",
+      "count": 4,
+      "pct_of_apps": 4.0
+    },
+    {
+      "auth_method": "jwt_bearer",
+      "count": 3,
+      "pct_of_apps": 3.0
+    },
+    {
+      "auth_method": "oauth1",
+      "count": 2,
+      "pct_of_apps": 2.0
+    },
+    {
+      "auth_method": "aws_sigv4",
+      "count": 1,
+      "pct_of_apps": 1.0
+    },
+    {
+      "auth_method": "digest",
+      "count": 1,
+      "pct_of_apps": 1.0
+    },
+    {
+      "auth_method": "hmac_sha256",
+      "count": 1,
+      "pct_of_apps": 1.0
+    }
+  ],
+  "multi_auth_count": 73,
+  "multi_auth_percentage": 73.0,
+  "access_distribution": {
+    "self_serve": 81,
+    "gated": 19
+  },
+  "access_percentages": {
+    "self_serve": 81.0,
+    "gated": 19.0
+  },
+  "category_access_matrix": {
+    "AI, Research and Media-native": {
+      "gated": 30.0,
+      "self_serve": 70.0
+    },
+    "CRM and Sales": {
+      "gated": 20.0,
+      "self_serve": 80.0
+    },
+    "Communications and Messaging": {
+      "gated": 10.0,
+      "self_serve": 90.0
+    },
+    "Data, SEO and Scraping": {
+      "gated": 30.0,
+      "self_serve": 70.0
+    },
+    "Developer, Infra and Data Platforms": {
+      "gated": 0.0,
+      "self_serve": 100.0
+    },
+    "Ecommerce": {
+      "gated": 40.0,
+      "self_serve": 60.0
+    },
+    "Finance and Fintech": {
+      "gated": 30.0,
+      "self_serve": 70.0
+    },
+    "Marketing, Ads, Email and Social": {
+      "gated": 20.0,
+      "self_serve": 80.0
+    },
+    "Productivity and Project Management": {
+      "gated": 0.0,
+      "self_serve": 100.0
+    },
+    "Support and Helpdesk": {
+      "gated": 10.0,
+      "self_serve": 90.0
+    }
+  },
+  "buildability_counts": {
+    "ready": 94,
+    "blocked": 6
+  },
+  "mcp_counts": {
+    "has_mcp": 76,
+    "no_mcp": 24,
+    "sources": {
+      "composio_catalog": 60,
+      "third_party": 15,
+      "official": 1
+    }
+  },
+  "clusters": {
+    "composio_catalog_ready": {
+      "count": 61,
+      "apps": [
+        "Salesforce",
+        "HubSpot",
+        "Pipedrive",
+        "Attio",
+        "Zoho CRM",
+        "Close",
+        "Zendesk",
+        "Intercom",
+        "Freshdesk",
+        "Front",
+        "Pylon",
+        "Plain",
+        "Help Scout",
+        "Gorgias",
+        "Slack",
+        "Discord",
+        "Telegram",
+        "WhatsApp Business",
+        "Google Ads",
+        "Meta Ads",
+        "LinkedIn Ads",
+        "GoHighLevel",
+        "Mailchimp",
+        "Klaviyo",
+        "Pinterest",
+        "SendGrid",
+        "Shopify",
+        "Gumroad",
+        "Amazon Selling Partner",
+        "DataForSEO",
+        "Ahrefs",
+        "MrScraper",
+        "Apify",
+        "Firecrawl",
+        "Bright Data",
+        "GitHub",
+        "Vercel",
+        "Cloudflare",
+        "Supabase",
+        "Neo4j",
+        "Snowflake",
+        "Datadog",
+        "Sentry",
+        "Notion",
+        "Airtable",
+        "Linear",
+        "Jira",
+        "Asana",
+        "Monday.com",
+        "ClickUp",
+        "Coda",
+        "Harvest",
+        "Stripe",
+        "QuickBooks",
+        "Xero",
+        "Brex",
+        "Ramp",
+        "NotebookLM",
+        "Fathom",
+        "Consensus",
+        "Devin"
+      ]
+    },
+    "easy_wins_self_serve": {
+      "count": 25,
+      "apps": [
+        "Twenty",
+        "Podio",
+        "LiveAgent",
+        "Twilio",
+        "Zoho Cliq",
+        "Lark (Larksuite)",
+        "Pumble",
+        "Vonage",
+        "systeme.io",
+        "Threads (Meta)",
+        "WooCommerce",
+        "BigCommerce",
+        "Magento (Adobe Commerce)",
+        "Ecwid",
+        "Sherlock",
+        "Clay",
+        "Netlify",
+        "MongoDB Atlas",
+        "Smartsheet",
+        "Plaid",
+        "Binance",
+        "Reducto",
+        "higgsfield",
+        "Mermaid CLI",
+        "YouTube Transcript"
+      ],
+      "description": "Public REST/GraphQL with instant self-serve API keys/OAuth. Prime candidates for next Composio toolkits."
+    },
+    "commercial_gated": {
+      "count": 13,
+      "apps": [
+        "Copper",
+        "Gladly",
+        "Aircall",
+        "Google Ads",
+        "LinkedIn Ads",
+        "Squarespace",
+        "Amazon Selling Partner",
+        "SE Ranking",
+        "Ahrefs",
+        "Waterfall.io",
+        "NotebookLM",
+        "Otter AI",
+        "Grain"
+      ],
+      "description": "Standard REST APIs but require paid plan or admin toggle for credentials."
+    },
+    "high_barrier_partner": {
+      "count": 6,
+      "apps": [
+        "DealCloud",
+        "Salesforce Commerce Cloud",
+        "fanbasis",
+        "Paygent Connect",
+        "iPayX",
+        "PitchBook"
+      ],
+      "description": "Contact-sales gates, bespoke merchant approval, or closed proprietary interfaces."
+    }
+  }
+}

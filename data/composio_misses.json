@@ -1,0 +1,370 @@
+[
+  {
+    "id": 5,
+    "name": "Twenty",
+    "category": "CRM and Sales",
+    "website": "twenty.com",
+    "slugs": [
+      "twenty",
+      "twenty-crm"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Podio",
+    "category": "CRM and Sales",
+    "website": "podio.com",
+    "slugs": [
+      "podio"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Copper",
+    "category": "CRM and Sales",
+    "website": "copper.com",
+    "slugs": [
+      "copper"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "DealCloud",
+    "category": "CRM and Sales",
+    "website": "api.docs.dealcloud.com",
+    "slugs": [
+      "dealcloud"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "LiveAgent",
+    "category": "Support and Helpdesk",
+    "website": "liveagent.com",
+    "slugs": [
+      "liveagent",
+      "live-agent"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Gladly",
+    "category": "Support and Helpdesk",
+    "website": "gladly.com",
+    "slugs": [
+      "gladly"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Twilio",
+    "category": "Communications and Messaging",
+    "website": "twilio.com",
+    "slugs": [
+      "twilio"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Zoho Cliq",
+    "category": "Communications and Messaging",
+    "website": "zoho.com/cliq",
+    "slugs": [
+      "zoho-cliq",
+      "zoho_cliq",
+      "zohocliq"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Lark (Larksuite)",
+    "category": "Communications and Messaging",
+    "website": "open.larksuite.com",
+    "slugs": [
+      "lark",
+      "larksuite",
+      "lark-suite"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Pumble",
+    "category": "Communications and Messaging",
+    "website": "pumble.com",
+    "slugs": [
+      "pumble"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Aircall",
+    "category": "Communications and Messaging",
+    "website": "aircall.io",
+    "slugs": [
+      "aircall"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Vonage",
+    "category": "Communications and Messaging",
+    "website": "developer.vonage.com",
+    "slugs": [
+      "vonage"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "systeme.io",
+    "category": "Marketing, Ads, Email and Social",
+    "website": "systeme.io",
+    "slugs": [
+      "systemeio",
+      "systeme-io",
+      "systeme"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Threads (Meta)",
+    "category": "Marketing, Ads, Email and Social",
+    "website": "developers.facebook.com/docs/threads",
+    "slugs": [
+      "threads",
+      "meta-threads"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "WooCommerce",
+    "category": "Ecommerce",
+    "website": "woocommerce.com/document/woocommerce-rest-api",
+    "slugs": [
+      "woocommerce"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "BigCommerce",
+    "category": "Ecommerce",
+    "website": "developer.bigcommerce.com",
+    "slugs": [
+      "bigcommerce"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Salesforce Commerce Cloud",
+    "category": "Ecommerce",
+    "website": "developer.salesforce.com/docs/commerce",
+    "slugs": [
+      "salesforce-commerce",
+      "salesforce-commerce-cloud"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Magento (Adobe Commerce)",
+    "category": "Ecommerce",
+    "website": "developer.adobe.com/commerce",
+    "slugs": [
+      "magento",
+      "adobe-commerce"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Squarespace",
+    "category": "Ecommerce",
+    "website": "developers.squarespace.com",
+    "slugs": [
+      "squarespace"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Ecwid",
+    "category": "Ecommerce",
+    "website": "api-docs.ecwid.com",
+    "slugs": [
+      "ecwid"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "fanbasis",
+    "category": "Ecommerce",
+    "website": "fanbasis.com",
+    "slugs": [
+      "fanbasis"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "SE Ranking",
+    "category": "Data, SEO and Scraping",
+    "website": "seranking.com/api",
+    "slugs": [
+      "seranking",
+      "se-ranking"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Sherlock",
+    "category": "Data, SEO and Scraping",
+    "website": "github.com/sherlock-project/sherlock",
+    "slugs": [
+      "sherlock"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Waterfall.io",
+    "category": "Data, SEO and Scraping",
+    "website": "waterfall.io",
+    "slugs": [
+      "waterfall",
+      "waterfallio"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Clay",
+    "category": "Data, SEO and Scraping",
+    "website": "clay.com",
+    "slugs": [
+      "clay"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Netlify",
+    "category": "Developer, Infra and Data Platforms",
+    "website": "docs.netlify.com/api",
+    "slugs": [
+      "netlify"
+    ]
+  },
+  {
+    "id": 68,
+    "name": "MongoDB Atlas",
+    "category": "Developer, Infra and Data Platforms",
+    "website": "mongodb.com/docs/atlas/api",
+    "slugs": [
+      "mongodb",
+      "mongodb-atlas"
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Smartsheet",
+    "category": "Productivity and Project Management",
+    "website": "smartsheet.com/developers",
+    "slugs": [
+      "smartsheet"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "Plaid",
+    "category": "Finance and Fintech",
+    "website": "plaid.com/docs",
+    "slugs": [
+      "plaid"
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Binance",
+    "category": "Finance and Fintech",
+    "website": "binance-docs.github.io",
+    "slugs": [
+      "binance"
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Paygent Connect",
+    "category": "Finance and Fintech",
+    "website": "paygent (NMI-powered)",
+    "slugs": [
+      "paygent"
+    ]
+  },
+  {
+    "id": 85,
+    "name": "iPayX",
+    "category": "Finance and Fintech",
+    "website": "ipayx.ai/docs",
+    "slugs": [
+      "ipayx"
+    ]
+  },
+  {
+    "id": 90,
+    "name": "PitchBook",
+    "category": "Finance and Fintech",
+    "website": "pitchbook.com",
+    "slugs": [
+      "pitchbook"
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Otter AI",
+    "category": "AI, Research and Media-native",
+    "website": "help.otter.ai",
+    "slugs": [
+      "otter",
+      "otter-ai"
+    ]
+  },
+  {
+    "id": 95,
+    "name": "Reducto",
+    "category": "AI, Research and Media-native",
+    "website": "reducto.ai",
+    "slugs": [
+      "reducto"
+    ]
+  },
+  {
+    "id": 97,
+    "name": "higgsfield",
+    "category": "AI, Research and Media-native",
+    "website": "higgsfield.ai/cli",
+    "slugs": [
+      "higgsfield"
+    ]
+  },
+  {
+    "id": 98,
+    "name": "Mermaid CLI",
+    "category": "AI, Research and Media-native",
+    "website": "github.com/mermaid-js/mermaid-cli",
+    "slugs": [
+      "mermaid",
+      "mermaid-cli"
+    ]
+  },
+  {
+    "id": 99,
+    "name": "YouTube Transcript",
+    "category": "AI, Research and Media-native",
+    "website": "transcriptapi.com",
+    "slugs": [
+      "youtube-transcript",
+      "youtubetranscript"
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Grain",
+    "category": "AI, Research and Media-native",
+    "website": "grain.com",
+    "slugs": [
+      "grain"
+    ]
+  }
+]

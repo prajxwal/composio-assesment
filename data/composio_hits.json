@@ -1,0 +1,1946 @@
+[
+  {
+    "app_id": 1,
+    "app_name": "Salesforce",
+    "category": "CRM and Sales",
+    "description": "Salesforce is a leading CRM platform integrating sales, service, marketing, and analytics to build customer relationships and drive business growth",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 184 tools, 7 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/salesforce",
+      "https://salesforce.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "salesforce",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 184,
+    "composio_triggers_count": 7,
+    "composio_categories": [
+      "CRM",
+      "Contact Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 2,
+    "app_name": "HubSpot",
+    "category": "CRM and Sales",
+    "description": "HubSpot is an inbound marketing, sales, and customer service platform integrating CRM, email automation, and analytics to facilitate lead nurturing and seamless customer experiences",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 244 tools, 2 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/hubspot",
+      "https://hubspot.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "hubspot",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 244,
+    "composio_triggers_count": 2,
+    "composio_categories": [
+      "CRM",
+      "Marketing Automation"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 3,
+    "app_name": "Pipedrive",
+    "category": "CRM and Sales",
+    "description": "Pipedrive is a sales management tool built around pipeline visualization, lead tracking, activity reminders, and automation to keep deals progressing",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 399 tools, 3 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/pipedrive",
+      "https://pipedrive.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "pipedrive",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 399,
+    "composio_triggers_count": 3,
+    "composio_categories": [
+      "CRM",
+      "Sales & CRM"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 4,
+    "app_name": "Attio",
+    "category": "CRM and Sales",
+    "description": "Attio is a fully customizable workspace for your team's relationships and workflows.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 99 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/attio",
+      "https://attio.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "attio",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 99,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "CRM"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 7,
+    "app_name": "Zoho CRM",
+    "category": "CRM and Sales",
+    "description": "Zoho is a suite of cloud applications including CRM, email marketing, and collaboration tools, enabling businesses to automate and scale operations",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 57 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/zoho",
+      "https://zoho.com/crm"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "zoho",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 57,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "CRM",
+      "Marketing Automation"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 8,
+    "app_name": "Close",
+    "category": "CRM and Sales",
+    "description": "Close is a CRM platform designed to help businesses manage and streamline their sales processes, including calling, email automation, and predictive dialers.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 6 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/close",
+      "https://close.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "close",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 6,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "CRM",
+      "Drip Emails"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 11,
+    "app_name": "Zendesk",
+    "category": "Support and Helpdesk",
+    "description": "Zendesk provides customer support software with ticketing, live chat, and knowledge base features, enabling efficient helpdesk operations and customer engagement",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 451 tools, 2 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/zendesk",
+      "https://zendesk.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "zendesk",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 451,
+    "composio_triggers_count": 2,
+    "composio_categories": [
+      "CRM",
+      "Customer Support"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 12,
+    "app_name": "Intercom",
+    "category": "Support and Helpdesk",
+    "description": "Intercom provides live chat, messaging, and customer engagement tools, enabling businesses to drive conversions, handle support, and personalize communication at scale",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 133 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/intercom",
+      "https://intercom.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "intercom",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 133,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Customer Support",
+      "CRM"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 13,
+    "app_name": "Freshdesk",
+    "category": "Support and Helpdesk",
+    "description": "Freshdesk provides customer support software with ticketing, knowledge base, and automation features for efficient helpdesk operations and better customer experiences",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 178 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/freshdesk",
+      "https://freshdesk.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "freshdesk",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 178,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "CRM",
+      "Customer Support"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 14,
+    "app_name": "Front",
+    "category": "Support and Helpdesk",
+    "description": "Front is a shared inbox and collaboration platform that centralizes customer communications from multiple channels, enabling teams to manage emails, chats, and more",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 0 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/front",
+      "https://front.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "front",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 0,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "CRM",
+      "Sales & Customer Support"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 15,
+    "app_name": "Pylon",
+    "category": "Support and Helpdesk",
+    "description": "Pylon is an AI-native B2B customer support platform that unifies ticketing, chat, knowledge base, and account intelligence across channels like Slack Connect, Microsoft Teams, email, and in-app chat.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 12 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/pylon_mcp",
+      "https://usepylon.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "pylon_mcp",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 12,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Model Context Protocol",
+      "CRM",
+      "Communication",
+      "IT Operations"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 17,
+    "app_name": "Plain",
+    "category": "Support and Helpdesk",
+    "description": "Plain is a collaborative support platform for B2B support teams, offering a modern, AI-powered interface to consolidate support channels and assist customers efficiently.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 22 tools, 11 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/plain",
+      "https://plain.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "plain",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 22,
+    "composio_triggers_count": 11,
+    "composio_categories": [
+      "Customer Support"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 18,
+    "app_name": "Help Scout",
+    "category": "Support and Helpdesk",
+    "description": "Help Scout provides customer support software with shared inbox, knowledge base, and customer management tools",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 129 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/help_scout",
+      "https://helpscout.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "help_scout",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 129,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Customer Support",
+      "Communication"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 19,
+    "app_name": "Gorgias",
+    "category": "Support and Helpdesk",
+    "description": "Gorgias is a helpdesk and live chat platform specializing in e-commerce, offering automated support, order management, and unified customer communication",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 32 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/gorgias",
+      "https://gorgias.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "gorgias",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 32,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "CRM",
+      "Customer Support"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 21,
+    "app_name": "Slack",
+    "category": "Communications and Messaging",
+    "description": "Slack is a channel-based messaging platform. With Slack, people can work together more effectively, connect all their software tools and services, and find the information they need to do their best work - all within a secure, enterprise-grade environment.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 158 tools, 9 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/slack",
+      "https://slack.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "slack",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 158,
+    "composio_triggers_count": 9,
+    "composio_categories": [
+      "Team Chat",
+      "Team Collaboration"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 26,
+    "app_name": "Discord",
+    "category": "Communications and Messaging",
+    "description": "An instant messaging and VoIP social platform.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 23 tools, 1 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/discord",
+      "https://discord.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "discord",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 23,
+    "composio_triggers_count": 1,
+    "composio_categories": [
+      "Team Chat",
+      "Team Collaboration"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 27,
+    "app_name": "Telegram",
+    "category": "Communications and Messaging",
+    "description": "Telegram is a cloud-based messaging app with a focus on security and speed. Build bots to send messages, manage chats, and interact with users.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 18 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/telegram",
+      "https://core.telegram.org"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "telegram",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 18,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Team Chat",
+      "Notifications"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 28,
+    "app_name": "WhatsApp Business",
+    "category": "Communications and Messaging",
+    "description": "Enables interaction with customers through the WhatsApp Business API for messaging and automation. Only supports WhatsApp Business accounts, not WhatsApp Personal accounts.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 57 tools, 1 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/whatsapp",
+      "https://developers.facebook.com/docs/whatsapp"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "whatsapp",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 57,
+    "composio_triggers_count": 1,
+    "composio_categories": [
+      "Phone & SMS",
+      "Communication"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 31,
+    "app_name": "Google Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Google Ads, is an online advertising platform developed by Google, where advertisers bid to display brief advertisements, service offerings, product listings, and videos to web users.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 22 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/googleads",
+      "https://developers.google.com/google-ads"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "googleads",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 22,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Ads & Conversion"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 32,
+    "app_name": "Meta Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Create, edit and get insights from ads across Meta technologies, including Facebook, Instagram, Messenger, WhatsApp and more.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 51 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/metaads",
+      "https://developers.facebook.com/docs/marketing-apis"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "metaads",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 51,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Ads & Conversion",
+      "Social Media Marketing"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 33,
+    "app_name": "LinkedIn Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "LinkedIn is a professional networking platform enabling job seekers, companies, and thought leaders to connect, share content, and discover business opportunities",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 22 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/linkedin",
+      "https://learn.microsoft.com/linkedin/marketing"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "linkedin",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 22,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Social Media Accounts",
+      "Marketing Automation"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 34,
+    "app_name": "GoHighLevel",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "HighLevel provides a marketing automation and CRM platform for agencies, featuring funnels, appointment scheduling, two-way texting, and other tools to drive client success",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 218 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/highlevel",
+      "https://highlevel.stoplight.io"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "highlevel",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 218,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Marketing Automation",
+      "CRM"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 35,
+    "app_name": "Mailchimp",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Mailchimp is an email marketing and automation platform providing campaign templates, audience segmentation, and performance analytics to drive engagement and conversions",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 272 tools, 4 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/mailchimp",
+      "https://mailchimp.com/developer"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "mailchimp",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 272,
+    "composio_triggers_count": 4,
+    "composio_categories": [
+      "Email Newsletters",
+      "Marketing Automation"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 36,
+    "app_name": "Klaviyo",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Klaviyo is a data-driven email and SMS marketing platform that allows e-commerce brands to deliver targeted messages, track conversions, and scale customer relationships",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 225 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/klaviyo",
+      "https://developers.klaviyo.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "klaviyo",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 225,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Marketing Automation",
+      "Email Newsletters"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 38,
+    "app_name": "Pinterest",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "Pinterest is a visual discovery platform for finding ideas like recipes, home and style inspiration, and more.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 24 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/pinterest",
+      "https://developers.pinterest.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "pinterest",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 24,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Social Media Accounts",
+      "Marketing"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 40,
+    "app_name": "SendGrid",
+    "category": "Marketing, Ads, Email and Social",
+    "description": "SendGrid is a cloud-based email delivery platform providing transactional and marketing email services, with APIs for integration, analytics, and scalability",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 359 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/sendgrid",
+      "https://sendgrid.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "sendgrid",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 359,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Transactional Email",
+      "Email Newsletters"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 41,
+    "app_name": "Shopify",
+    "category": "Ecommerce",
+    "description": "Shopify is an e-commerce platform. This toolkit is GraphQL-first for new Admin API automations while retaining legacy REST compatibility actions for older workflows and numeric-ID interoperability",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 315 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/shopify",
+      "https://shopify.dev"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "shopify",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 315,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "eCommerce"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 48,
+    "app_name": "Gumroad",
+    "category": "Ecommerce",
+    "description": "Gumroad simplifies selling digital goods, physical products, and memberships by offering a streamlined checkout, marketing tools, and direct payout options",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 7 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/gumroad",
+      "https://gumroad.com/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "gumroad",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 7,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "eCommerce"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 49,
+    "app_name": "Amazon Selling Partner",
+    "category": "Ecommerce",
+    "description": "Amazon is an e-commerce giant delivering a massive online marketplace, cloud services, and digital products that connect retailers, consumers, and businesses worldwide for seamless transactions",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 0 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/amazon",
+      "https://developer-docs.amazon.com/sp-api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "amazon",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 0,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "E-commerce"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 51,
+    "app_name": "DataForSEO",
+    "category": "Data, SEO and Scraping",
+    "description": "SEO data and analytics platform providing SERP data, backlinks, keywords, and competitive intelligence",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 312 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/dataforseo",
+      "https://docs.dataforseo.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "dataforseo",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 312,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Developer Tools",
+      "Marketing"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 53,
+    "app_name": "Ahrefs",
+    "category": "Data, SEO and Scraping",
+    "description": "Ahrefs is an SEO and marketing platform offering site audits, keyword research, content analysis, and competitive insights to improve search rankings and drive organic traffic",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 40 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/ahrefs",
+      "https://ahrefs.com/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "ahrefs",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 40,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Marketing Automation",
+      "Analytics"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 54,
+    "app_name": "MrScraper",
+    "category": "Data, SEO and Scraping",
+    "description": "MrScraper provides web scraping APIs for structured extraction, search results, marketplace data, travel data, and web unblocking.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 11 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/mrscraper",
+      "https://docs.mrscraper.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "mrscraper",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 11,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "AI Web Scraping",
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 55,
+    "app_name": "Apify",
+    "category": "Data, SEO and Scraping",
+    "description": "Apify is a platform for building, deploying, and managing web scraping and automation tools, known as Actors.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 112 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/apify",
+      "https://docs.apify.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "apify",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 112,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "AI Web Scraping",
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 56,
+    "app_name": "Firecrawl",
+    "category": "Data, SEO and Scraping",
+    "description": "Firecrawl automates web crawling and data extraction, enabling organizations to gather content, index sites, and gain insights from online sources at scale",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 29 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/firecrawl",
+      "https://firecrawl.dev"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "firecrawl",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 29,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "AI Web Scraping",
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 57,
+    "app_name": "Bright Data",
+    "category": "Data, SEO and Scraping",
+    "description": "Bright Data provides the world's #1 web data platform with Web Unlocker for bypassing anti-bot systems, SERP API for search engine data, and pre-made scrapers for popular websites. Collect any web data at scale.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 10 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/brightdata",
+      "https://brightdata.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "brightdata",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 10,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "AI Web Scraping",
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 61,
+    "app_name": "GitHub",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "GitHub is a code hosting platform for version control and collaboration, offering Git-based repository management, issue tracking, and continuous integration features",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 871 tools, 46 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/github",
+      "https://docs.github.com/rest"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "github",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 871,
+    "composio_triggers_count": 46,
+    "composio_categories": [
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 62,
+    "app_name": "Vercel",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "Vercel is a platform for frontend frameworks and static sites, enabling developers to host websites and web services that deploy instantly, scale automatically, and require minimal configuration.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 131 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/vercel",
+      "https://vercel.com/docs/rest-api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "vercel",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 131,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 64,
+    "app_name": "Cloudflare",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "Cloudflare is a global network designed to make everything you connect to the Internet secure, private, fast, and reliable.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 20 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/cloudflare",
+      "https://developers.cloudflare.com/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "cloudflare",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 20,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Security & Identity Tools",
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 65,
+    "app_name": "Supabase",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "Supabase is an open-source backend-as-a-service providing a Postgres database, authentication, storage, and real-time subscription APIs for building modern applications",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 124 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/supabase",
+      "https://supabase.com/docs"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "supabase",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 124,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Developer Tools",
+      "Databases"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 66,
+    "app_name": "Neo4j",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "Graph database platform for connected data and real-time analytics",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 21 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/neo4j",
+      "https://neo4j.com/docs/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "neo4j",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 21,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 67,
+    "app_name": "Snowflake",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "Snowflake is a cloud-based data warehouse offering elastic scaling, secure data sharing, and SQL analytics across multiple cloud environments",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 16 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/snowflake",
+      "https://docs.snowflake.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "snowflake",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 16,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Databases",
+      "Analytics"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 69,
+    "app_name": "Datadog",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "Datadog offers monitoring, observability, and security for cloud-scale applications, unifying metrics, logs, and traces to help teams detect issues and optimize performance",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 64 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/datadog",
+      "https://docs.datadoghq.com/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "datadog",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 64,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Server Monitoring",
+      "Developer Tools"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 70,
+    "app_name": "Sentry",
+    "category": "Developer, Infra and Data Platforms",
+    "description": "Integrate Sentry to manage your error tracking and monitoring.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 209 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/sentry",
+      "https://docs.sentry.io/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "sentry",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 209,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Developer Tools",
+      "Server Monitoring"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 71,
+    "app_name": "Notion",
+    "category": "Productivity and Project Management",
+    "description": "Notion centralizes notes, docs, wikis, and tasks in a unified workspace, letting teams build custom workflows for collaboration and knowledge management",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 53 tools, 8 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/notion",
+      "https://developers.notion.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "notion",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 53,
+    "composio_triggers_count": 8,
+    "composio_categories": [
+      "Notes",
+      "Documents",
+      "Project Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 72,
+    "app_name": "Airtable",
+    "category": "Productivity and Project Management",
+    "description": "Airtable merges spreadsheet functionality with database power, enabling teams to organize projects, track tasks, and collaborate through customizable views, automation, and integrations for data management",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 24 tools, 6 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/airtable",
+      "https://airtable.com/developers"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "airtable",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 24,
+    "composio_triggers_count": 6,
+    "composio_categories": [
+      "Productivity",
+      "Spreadsheets",
+      "Databases"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 73,
+    "app_name": "Linear",
+    "category": "Productivity and Project Management",
+    "description": "Linear is a streamlined issue tracking and project planning tool for modern teams, featuring fast workflows, keyboard shortcuts, and GitHub integrations",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 46 tools, 12 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/linear",
+      "https://developers.linear.app"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "linear",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 46,
+    "composio_triggers_count": 12,
+    "composio_categories": [
+      "Project Management",
+      "Task Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 74,
+    "app_name": "Jira",
+    "category": "Productivity and Project Management",
+    "description": "A tool for bug tracking, issue tracking, and agile project management.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 97 tools, 3 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/jira",
+      "https://developer.atlassian.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "jira",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 97,
+    "composio_triggers_count": 3,
+    "composio_categories": [
+      "Project Management",
+      "Task Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 75,
+    "app_name": "Asana",
+    "category": "Productivity and Project Management",
+    "description": "Tool to help teams organize, track, and manage their work.",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 153 tools, 6 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/asana",
+      "https://developers.asana.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "asana",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 153,
+    "composio_triggers_count": 6,
+    "composio_categories": [
+      "Project Management",
+      "Task Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 76,
+    "app_name": "Monday.com",
+    "category": "Productivity and Project Management",
+    "description": "monday.com is a customizable work management platform for project planning, collaboration, and automation, supporting agile, sales, marketing, and more",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 121 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/monday",
+      "https://developer.monday.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "monday",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 121,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Project Management",
+      "Task Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 77,
+    "app_name": "ClickUp",
+    "category": "Productivity and Project Management",
+    "description": "ClickUp unifies tasks, docs, goals, and chat in a single platform, allowing teams to plan, organize, and collaborate across projects with customizable workflows",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 162 tools, 21 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/clickup",
+      "https://clickup.com/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "clickup",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 162,
+    "composio_triggers_count": 21,
+    "composio_categories": [
+      "Productivity",
+      "Project Management",
+      "Task Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 78,
+    "app_name": "Coda",
+    "category": "Productivity and Project Management",
+    "description": "Collaborative workspace platform that transforms documents into powerful tools for team productivity and project management",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 109 tools, 4 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/coda",
+      "https://coda.io/developers"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "coda",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 109,
+    "composio_triggers_count": 4,
+    "composio_categories": [
+      "Productivity",
+      "Project Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 80,
+    "app_name": "Harvest",
+    "category": "Productivity and Project Management",
+    "description": "Harvest is a time-tracking and invoicing tool designed for teams and freelancers, helping them log billable hours, manage projects, and streamline payments",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 57 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/harvest",
+      "https://help.getharvest.com/api-v2"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "harvest",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 57,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Time Tracking Software",
+      "Proposal & Invoice Management"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 81,
+    "app_name": "Stripe",
+    "category": "Finance and Fintech",
+    "description": "Stripe offers online payment infrastructure, fraud prevention, and APIs enabling businesses to accept and manage payments globally",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 425 tools, 7 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/stripe",
+      "https://stripe.com/docs/api"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "stripe",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 425,
+    "composio_triggers_count": 7,
+    "composio_categories": [
+      "Payment Processing",
+      "eCommerce"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 86,
+    "app_name": "QuickBooks",
+    "category": "Finance and Fintech",
+    "description": "Quickbooks is a cloud-based accounting software that helps you manage your finances, track your income and expenses, and get insights into your business",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 114 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/quickbooks",
+      "https://developer.intuit.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "quickbooks",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 114,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Accounting",
+      "Payment Processing"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 87,
+    "app_name": "Xero",
+    "category": "Finance and Fintech",
+    "description": "Xero is a cloud-based accounting software for small businesses, providing invoicing, bank reconciliation, bookkeeping, and financial reporting in real time",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 53 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/xero",
+      "https://developer.xero.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "xero",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 53,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Accounting"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 88,
+    "app_name": "Brex",
+    "category": "Finance and Fintech",
+    "description": "Brex provides corporate credit cards, spend management, and financial tools tailored for startups and tech businesses to optimize cash flow, accounting, and growth",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 84 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/brex",
+      "https://developer.brex.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "brex",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 84,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Accounting"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 89,
+    "app_name": "Ramp",
+    "category": "Finance and Fintech",
+    "description": "Ramp is a platform that helps you manage your finances, track your income and expenses, and get insights into your business",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 88 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/ramp",
+      "https://docs.ramp.com"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "ramp",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 88,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Accounting"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 91,
+    "app_name": "NotebookLM",
+    "category": "AI, Research and Media-native",
+    "description": "NotebookLM Enterprise is Google's licensed, source-grounded notebook service for organizing sources in global-location deployments.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 11 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/notebook_lm",
+      "https://cloud.google.com/gemini"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "notebook_lm",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 11,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "AI Assistants",
+      "Notes",
+      "Education"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 93,
+    "app_name": "Fathom",
+    "category": "AI, Research and Media-native",
+    "description": "AI meeting assistant that records, transcribes, and summarizes meetings",
+    "auth_methods": [],
+    "composio_managed_auth": [
+      "oauth2"
+    ],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 7 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/fathom",
+      "https://fathom.video"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "fathom",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 7,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "AI Meeting Assistants",
+      "Transcription"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 94,
+    "app_name": "Consensus",
+    "category": "AI, Research and Media-native",
+    "description": "Consensus provides evidence-based search across scientific research papers.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 1 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/consensus",
+      "https://consensus.app"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "consensus",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 1,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Artificial Intelligence",
+      "Education"
+    ],
+    "composio_no_auth": false
+  },
+  {
+    "app_id": 96,
+    "app_name": "Devin",
+    "category": "AI, Research and Media-native",
+    "description": "AI-powered access to GitHub repository documentation and codebase analysis, including private repositories, via Devin.",
+    "auth_methods": [],
+    "composio_managed_auth": [],
+    "self_serve": "self_serve",
+    "gate_reason": null,
+    "api_surface": "REST, 4 tools, 0 triggers in Composio",
+    "existing_mcp": true,
+    "mcp_source": "composio_catalog",
+    "buildability": "ready",
+    "blocker": null,
+    "evidence_urls": [
+      "https://composio.dev/tools/devin_mcp",
+      "https://docs.devin.ai"
+    ],
+    "data_source": "composio_catalog",
+    "confidence": 0.95,
+    "composio_slug": "devin_mcp",
+    "composio_toolkit_type": "native",
+    "composio_enabled": true,
+    "composio_tools_count": 4,
+    "composio_triggers_count": 0,
+    "composio_categories": [
+      "Model Context Protocol",
+      "Developer Tools",
+      "AI Assistants"
+    ],
+    "composio_no_auth": false
+  }
+]

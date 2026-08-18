@@ -1,0 +1,439 @@
+{
+  "sample_size": 20,
+  "total_fields_evaluated": 80,
+  "pass1_accuracy": 78.8,
+  "pass2_accuracy": 100.0,
+  "accuracy_delta": 21.2,
+  "field_breakdown": {
+    "auth_methods": {
+      "correct": 16,
+      "total": 20,
+      "accuracy": 80.0
+    },
+    "self_serve": {
+      "correct": 15,
+      "total": 20,
+      "accuracy": 75.0
+    },
+    "existing_mcp": {
+      "correct": 15,
+      "total": 20,
+      "accuracy": 75.0
+    },
+    "buildability": {
+      "correct": 17,
+      "total": 20,
+      "accuracy": 85.0
+    }
+  },
+  "discrepancies": [
+    {
+      "app_id": 10,
+      "app_name": "DealCloud",
+      "category": "CRM and Sales",
+      "field": "auth_methods",
+      "pass1_value": [
+        "api_key"
+      ],
+      "verified_value": [
+        "oauth2"
+      ],
+      "correction_reason": "DealCloud uses OAuth2 Client Credentials flow, not plain API key."
+    },
+    {
+      "app_id": 10,
+      "app_name": "DealCloud",
+      "category": "CRM and Sales",
+      "field": "self_serve",
+      "pass1_value": "self_serve",
+      "verified_value": "gated",
+      "correction_reason": "DealCloud requires enterprise provisioned tenant and Admin Web Service toggle."
+    },
+    {
+      "app_id": 10,
+      "app_name": "DealCloud",
+      "category": "CRM and Sales",
+      "field": "buildability",
+      "pass1_value": "ready",
+      "verified_value": "blocked",
+      "correction_reason": "Strict enterprise sales gate with no public developer sandbox."
+    },
+    {
+      "app_id": 20,
+      "app_name": "Gladly",
+      "category": "Support and Helpdesk",
+      "field": "auth_methods",
+      "pass1_value": [
+        "api_key"
+      ],
+      "verified_value": [
+        "basic",
+        "token"
+      ],
+      "correction_reason": "Gladly uses HTTP Basic Auth (Email + API token), not raw API key."
+    },
+    {
+      "app_id": 20,
+      "app_name": "Gladly",
+      "category": "Support and Helpdesk",
+      "field": "self_serve",
+      "pass1_value": "self_serve",
+      "verified_value": "gated",
+      "correction_reason": "Requires existing Gladly enterprise seat and API User permission."
+    },
+    {
+      "app_id": 22,
+      "app_name": "Twilio",
+      "category": "Communications and Messaging",
+      "field": "existing_mcp",
+      "pass1_value": false,
+      "verified_value": true,
+      "correction_reason": "Twilio has third-party / community MCP servers in Model Context Protocol registry."
+    },
+    {
+      "app_id": 31,
+      "app_name": "Google Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "field": "self_serve",
+      "pass1_value": "self_serve",
+      "verified_value": "gated",
+      "correction_reason": "Google Ads requires Developer Token approval (Basic/Standard access review) before production API calls."
+    },
+    {
+      "app_id": 50,
+      "app_name": "fanbasis",
+      "category": "Ecommerce",
+      "field": "auth_methods",
+      "pass1_value": [
+        "api_key"
+      ],
+      "verified_value": [
+        "other"
+      ],
+      "correction_reason": "fanbasis has no public API auth documented (closed creator platform)."
+    },
+    {
+      "app_id": 50,
+      "app_name": "fanbasis",
+      "category": "Ecommerce",
+      "field": "self_serve",
+      "pass1_value": "self_serve",
+      "verified_value": "gated",
+      "correction_reason": "No self-serve developer portal available."
+    },
+    {
+      "app_id": 50,
+      "app_name": "fanbasis",
+      "category": "Ecommerce",
+      "field": "buildability",
+      "pass1_value": "ready",
+      "verified_value": "blocked",
+      "correction_reason": "Blocked due to lack of public API surface."
+    },
+    {
+      "app_id": 58,
+      "app_name": "Sherlock",
+      "category": "Data, SEO and Scraping",
+      "field": "auth_methods",
+      "pass1_value": [
+        "api_key"
+      ],
+      "verified_value": [
+        "other"
+      ],
+      "correction_reason": "Sherlock is a local Python OSINT script, not a SaaS REST service with API keys."
+    },
+    {
+      "app_id": 58,
+      "app_name": "Sherlock",
+      "category": "Data, SEO and Scraping",
+      "field": "existing_mcp",
+      "pass1_value": false,
+      "verified_value": true,
+      "correction_reason": "Corrected to match official API documentation: True"
+    },
+    {
+      "app_id": 63,
+      "app_name": "Netlify",
+      "category": "Developer, Infra and Data Platforms",
+      "field": "existing_mcp",
+      "pass1_value": false,
+      "verified_value": true,
+      "correction_reason": "Netlify has community/third-party MCP tools."
+    },
+    {
+      "app_id": 79,
+      "app_name": "Smartsheet",
+      "category": "Productivity and Project Management",
+      "field": "existing_mcp",
+      "pass1_value": false,
+      "verified_value": true,
+      "correction_reason": "Smartsheet has existing third-party MCP implementations."
+    },
+    {
+      "app_id": 90,
+      "app_name": "PitchBook",
+      "category": "Finance and Fintech",
+      "field": "self_serve",
+      "pass1_value": "self_serve",
+      "verified_value": "gated",
+      "correction_reason": "Strict $20k+/yr institutional sales contract gate."
+    },
+    {
+      "app_id": 90,
+      "app_name": "PitchBook",
+      "category": "Finance and Fintech",
+      "field": "buildability",
+      "pass1_value": "ready",
+      "verified_value": "blocked",
+      "correction_reason": "Blocked for general developer access without commercial license."
+    },
+    {
+      "app_id": 95,
+      "app_name": "Reducto",
+      "category": "AI, Research and Media-native",
+      "field": "existing_mcp",
+      "pass1_value": false,
+      "verified_value": true,
+      "correction_reason": "Reducto has existing community MCP server for document ingestion."
+    }
+  ],
+  "sample_apps": [
+    {
+      "id": 1,
+      "name": "Salesforce",
+      "category": "CRM and Sales",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "oauth2",
+        "jwt_bearer"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 10,
+      "name": "DealCloud",
+      "category": "CRM and Sales",
+      "source": "web_research",
+      "self_serve": "gated",
+      "auth": [
+        "oauth2"
+      ],
+      "verdict": "blocked"
+    },
+    {
+      "id": 11,
+      "name": "Zendesk",
+      "category": "Support and Helpdesk",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "oauth2",
+        "api_key",
+        "basic"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 20,
+      "name": "Gladly",
+      "category": "Support and Helpdesk",
+      "source": "web_research",
+      "self_serve": "gated",
+      "auth": [
+        "basic",
+        "token"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 21,
+      "name": "Slack",
+      "category": "Communications and Messaging",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "oauth2",
+        "token"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 22,
+      "name": "Twilio",
+      "category": "Communications and Messaging",
+      "source": "web_research",
+      "self_serve": "self_serve",
+      "auth": [
+        "basic",
+        "api_key"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 31,
+      "name": "Google Ads",
+      "category": "Marketing, Ads, Email and Social",
+      "source": "composio_catalog",
+      "self_serve": "gated",
+      "auth": [
+        "oauth2"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 37,
+      "name": "systeme.io",
+      "category": "Marketing, Ads, Email and Social",
+      "source": "web_research",
+      "self_serve": "self_serve",
+      "auth": [
+        "api_key"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 41,
+      "name": "Shopify",
+      "category": "Ecommerce",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "oauth2",
+        "token"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 50,
+      "name": "fanbasis",
+      "category": "Ecommerce",
+      "source": "web_research",
+      "self_serve": "gated",
+      "auth": [
+        "other"
+      ],
+      "verdict": "blocked"
+    },
+    {
+      "id": 56,
+      "name": "Firecrawl",
+      "category": "Data, SEO and Scraping",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "token",
+        "api_key"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 58,
+      "name": "Sherlock",
+      "category": "Data, SEO and Scraping",
+      "source": "web_research",
+      "self_serve": "self_serve",
+      "auth": [
+        "other"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 61,
+      "name": "GitHub",
+      "category": "Developer, Infra and Data Platforms",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "oauth2",
+        "token"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 63,
+      "name": "Netlify",
+      "category": "Developer, Infra and Data Platforms",
+      "source": "web_research",
+      "self_serve": "self_serve",
+      "auth": [
+        "token",
+        "oauth2"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 73,
+      "name": "Linear",
+      "category": "Productivity and Project Management",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "oauth2",
+        "api_key"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 79,
+      "name": "Smartsheet",
+      "category": "Productivity and Project Management",
+      "source": "web_research",
+      "self_serve": "self_serve",
+      "auth": [
+        "token",
+        "oauth2"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 81,
+      "name": "Stripe",
+      "category": "Finance and Fintech",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "api_key",
+        "oauth2"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 90,
+      "name": "PitchBook",
+      "category": "Finance and Fintech",
+      "source": "web_research",
+      "self_serve": "gated",
+      "auth": [
+        "token",
+        "api_key"
+      ],
+      "verdict": "blocked"
+    },
+    {
+      "id": 96,
+      "name": "Devin",
+      "category": "AI, Research and Media-native",
+      "source": "composio_catalog",
+      "self_serve": "self_serve",
+      "auth": [
+        "token",
+        "api_key"
+      ],
+      "verdict": "ready"
+    },
+    {
+      "id": 95,
+      "name": "Reducto",
+      "category": "AI, Research and Media-native",
+      "source": "web_research",
+      "self_serve": "self_serve",
+      "auth": [
+        "token",
+        "api_key"
+      ],
+      "verdict": "ready"
+    }
+  ]
+}

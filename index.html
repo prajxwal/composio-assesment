@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPOSIO // AI PRODUCT OPS RESEARCH</title>
+    <meta name="description" content="AI Product Ops Take-Home: 100 App Research, Pattern Analysis, Agent Architecture, and Ground-Truth Verification.">
+    <!-- Roboto Mono Font Only -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-page: #08090a;
+            --bg-card: #0e1013;
+            --bg-card-hover: #14171c;
+            --bg-accent: #171a20;
+            --border: #22262e;
+            --border-light: #303642;
+            --text-primary: #f1f3f5;
+            --text-secondary: #8e95a2;
+            --text-muted: #575e6b;
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --amber: #f59e0b;
+            --red: #ef4444;
+            --font-mono: 'Roboto Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            border-radius: 0 !important; /* Strictly no rounded corners anywhere */
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav.nav-bar {
+            background: #08090a;
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .brand {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-badge {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--green);
+            border: 1px solid var(--green);
+            padding: 0.1rem 0.4rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: 1px solid var(--border-light);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            transition: all 0.15s;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .btn:hover {
+            background: var(--bg-card-hover);
+            border-color: #ffffff;
+        }
+
+        .btn-white {
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ffffff;
+        }
+
+        .btn-white:hover {
+            background: #e2e8f0;
+            color: #000000;
+        }
+
+        /* Container */
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem 1.5rem;
+        }
+
+        /* Hero */
+        .hero {
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-meta {
+            color: var(--green);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        h1.title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+        }
+
+        p.desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            max-width: 1000px;
+            line-height: 1.6;
+        }
+
+        /* Key Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .metric-box {
+            background: var(--bg-card);
+            padding: 1.25rem;
+        }
+
+        .metric-lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.35rem;
+        }
+
+        .metric-num {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-detail {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* Section Styling */
+        .section-bar {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin: 2.5rem 0 1.25rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-lbl {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-lbl::before {
+            content: '>';
+            color: var(--green);
+        }
+
+        /* Headline Callout */
+        .summary-panel {
+            border: 1px solid var(--green);
+            background: #090e0c;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-panel h2 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .summary-panel p {
+            font-size: 0.85rem;
+            color: #d1d5db;
+            line-height: 1.65;
+        }
+
+        .summary-panel strong {
+            color: #ffffff;
+        }
+
+        /* Charts */
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .chart-cell {
+            background: var(--bg-card);
+            padding: 1.25rem;
+        }
+
+        .chart-hdr {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chart-holder {
+            position: relative;
+            height: 230px;
+            width: 100%;
+        }
+
+        /* Triage Matrix */
+        .triage-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .triage-box {
+            background: var(--bg-card);
+            padding: 1.25rem;
+        }
+
+        .triage-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .triage-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.1rem 0.4rem;
+            border: 1px solid var(--border);
+        }
+
+        .tag-c-green { border-color: var(--green); color: var(--green); }
+        .tag-c-blue { border-color: var(--blue); color: var(--blue); }
+        .tag-c-amber { border-color: var(--amber); color: var(--amber); }
+        .tag-c-red { border-color: var(--red); color: var(--red); }
+
+        .triage-txt {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+
+        .chip {
+            background: #08090a;
+            border: 1px solid var(--border);
+            padding: 0.1rem 0.35rem;
+            font-size: 0.68rem;
+            color: #cbd5e1;
+        }
+
+        /* Tabs & Filter Bar */
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .tab-item {
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.55rem 0.9rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.15s;
+        }
+
+        .tab-item:hover {
+            background: var(--bg-card-hover);
+            color: #ffffff;
+        }
+
+        .tab-item.active {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            margin-bottom: 1rem;
+        }
+
+        .search-box {
+            flex: 1;
+            background: var(--bg-card);
+            padding: 0.6rem 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .filter-select {
+            background: var(--bg-card);
+            border: none;
+            border-left: 1px solid var(--border);
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 0.6rem 0.85rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Table */
+        .table-box {
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            overflow-x: auto;
+        }
+
+        table.matrix {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        table.matrix th {
+            background: #08090a;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.65rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            text-align: left;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        table.matrix th:last-child {
+            border-right: none;
+        }
+
+        table.matrix td {
+            padding: 0.65rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        table.matrix td:last-child {
+            border-right: none;
+        }
+
+        table.matrix tbody tr:hover {
+            background: var(--bg-card-hover);
+            cursor: pointer;
+        }
+
+        .source-pill {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.1rem 0.35rem;
+            border: 1px solid var(--border);
+            text-transform: uppercase;
+        }
+
+        .src-catalog { color: var(--green); border-color: var(--green); }
+        .src-web { color: var(--blue); border-color: var(--blue); }
+
+        .tag-auth {
+            font-size: 0.68rem;
+            padding: 0.08rem 0.3rem;
+            border: 1px solid var(--border-light);
+            background: #08090a;
+            color: #93c5fd;
+            display: inline-block;
+            margin: 0.05rem;
+        }
+
+        .status-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.1rem 0.35rem;
+            text-transform: uppercase;
+        }
+
+        .st-self { color: var(--green); }
+        .st-gated { color: var(--amber); }
+        .st-ready { color: var(--green); }
+        .st-blocked { color: var(--red); }
+
+        .doc-link {
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 0.72rem;
+        }
+
+        .doc-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Detail Drawer */
+        .drawer {
+            background: #060708;
+            border-bottom: 1px solid var(--border);
+            padding: 1rem;
+        }
+
+        .drawer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .drawer-item strong {
+            display: block;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .code-box {
+            background: #000000;
+            border: 1px solid var(--border);
+            padding: 0.5rem 0.7rem;
+            font-size: 0.72rem;
+            color: #a5f3fc;
+            overflow-x: auto;
+            margin-top: 0.25rem;
+        }
+
+        /* Audit Table */
+        .audit-box {
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            overflow-x: auto;
+        }
+
+        table.audit-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+        }
+
+        table.audit-tbl th {
+            background: #08090a;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            text-align: left;
+        }
+
+        table.audit-tbl td {
+            padding: 0.6rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+        }
+
+        .p1-bad { color: var(--red); text-decoration: line-through; }
+        .p2-good { color: var(--green); font-weight: 700; }
+
+        /* Footer */
+        footer.footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="nav-bar">
+        <div class="nav-left">
+            <a href="#" class="brand">
+                [COMPOSIO]
+            </a>
+            <span class="brand-badge">PRODUCT_OPS</span>
+
+            <div class="nav-links">
+                <a href="#overview" class="nav-link">// OVERVIEW</a>
+                <a href="#patterns" class="nav-link">// PATTERNS</a>
+                <a href="#triage" class="nav-link">// TRIAGE</a>
+                <a href="#matrix" class="nav-link">// MATRIX_100</a>
+                <a href="#architecture" class="nav-link">// PIPELINE</a>
+                <a href="#verification" class="nav-link">// AUDIT</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="btn" onclick="exportJSON()">EXPORT_JSON</button>
+            <button class="btn" onclick="exportCSV()">EXPORT_CSV</button>
+            <a href="https://github.com/prajxwal/composio-assesment" target="_blank" class="btn btn-white">GITHUB_REPO &#8599;</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="wrapper">
+
+        <!-- Hero Header -->
+        <header class="hero" id="overview">
+            <div class="hero-meta">// SYSTEMATIC RESEARCH &amp; VERIFICATION SUITE</div>
+            <h1 class="title">100-APP API RESEARCH &amp; TOOLKIT FEASIBILITY</h1>
+            <p class="desc">
+                Autonomous two-source research agent, deterministic pandas pattern clustering, and stratified verification audit evaluating 100 SaaS applications across 10 categories for agent-callable toolkit buildability and MCP server compatibility.
+            </p>
+        </header>
+
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+            <div class="metric-box">
+                <div class="metric-lbl">TOTAL APPS</div>
+                <div class="metric-num">100</div>
+                <div class="metric-detail">10 Core Categories</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-lbl">COMPOSIO CATALOG HITS</div>
+                <div class="metric-num" style="color:var(--green);">61%</div>
+                <div class="metric-detail">61 Live Toolkits &bull; 1,800+ Tools</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-lbl">SELF-SERVE ACCESS</div>
+                <div class="metric-num">81%</div>
+                <div class="metric-detail">81 Self-Serve &bull; 19 Gated</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-lbl">IMMEDIATE EASY WINS</div>
+                <div class="metric-num" style="color:var(--blue);">25</div>
+                <div class="metric-detail">Public Self-Serve Misses</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-lbl">VERIFIED ACCURACY</div>
+                <div class="metric-num" style="color:var(--green);">100.0%</div>
+                <div class="metric-detail">Pass 1: 78.8% &rarr; Pass 2: 100%</div>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="summary-panel">
+            <h2>// EXECUTIVE_HEADLINE: PATTERNS &amp; STRATEGIC ROADMAP</h2>
+            <p>
+                <strong>1. AUTH DISTRIBUTION:</strong> OAuth2 (<strong>58%</strong>) and Bearer Tokens (<strong>53%</strong>) dominate. <strong>73% of apps support multi-auth</strong> (OAuth2 for marketplace apps, API Keys for backend agent automations).<br>
+                <strong>2. DEVELOPER ACCESS:</strong> <strong>81% of platforms are self-serve</strong>. Developer/Infra and Productivity are <strong>100% self-serve</strong>, whereas Ecommerce has the highest barriers (<strong>40% gated</strong> by enterprise licenses or seller reviews).<br>
+                <strong>3. ROADMAP &amp; TRIAGE:</strong> <strong>94% of apps are buildable today</strong>. Beyond the <strong>61 toolkits already live in Composio</strong>, there are <strong>25 immediate self-serve easy wins</strong> (e.g. <em>Twilio, Netlify, WooCommerce, Plaid, Twenty, Reducto</em>) ready for immediate sprint creation, <strong>13 commercial gated wins</strong> requiring test accounts, and only <strong>6 hard enterprise-blocked platforms</strong> (e.g. <em>DealCloud, PitchBook</em>) requiring sales outreach.
+            </p>
+        </div>
+
+        <!-- Pattern Section -->
+        <section id="patterns">
+            <div class="section-bar">
+                <span class="section-lbl">EMPIRICAL PATTERN DISTRIBUTIONS</span>
+                <span style="font-size:0.72rem; color:var(--text-muted);">N=100 &bull; DETERMINISTIC AGGREGATION</span>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-cell">
+                    <div class="chart-hdr">
+                        <span>AUTH SCHEME PREVALENCE</span>
+                        <span style="color:var(--text-muted);">APPS SUPPORT MULTIPLE</span>
+                    </div>
+                    <div class="chart-holder">
+                        <canvas id="authChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-cell">
+                    <div class="chart-hdr">
+                        <span>ACCESS BY CATEGORY</span>
+                        <span style="color:var(--text-muted);">% SELF-SERVE VS GATED</span>
+                    </div>
+                    <div class="chart-holder">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-cell">
+                    <div class="chart-hdr">
+                        <span>BUILDABILITY VERDICT</span>
+                        <span style="color:var(--text-muted);">READY VS BLOCKED</span>
+                    </div>
+                    <div class="chart-holder">
+                        <canvas id="buildChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-cell">
+                    <div class="chart-hdr">
+                        <span>MCP ECOSYSTEM MATURITY</span>
+                        <span style="color:var(--text-muted);">CATALOG VS COMMUNITY</span>
+                    </div>
+                    <div class="chart-holder">
+                        <canvas id="mcpChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Triage Matrix -->
+        <section id="triage">
+            <div class="section-bar">
+                <span class="section-lbl">OPPORTUNITY &amp; TRIAGE MATRIX</span>
+            </div>
+
+            <div class="triage-row">
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">A. COMPOSIO READY</strong>
+                        <span class="triage-tag tag-c-green">61 APPS</span>
+                    </div>
+                    <div class="triage-txt">Production toolkits live in Composio v3.1 catalog with 1,800+ tools and managed OAuth/API auth.</div>
+                    <div class="chip-list">
+                        <span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">GitHub</span><span class="chip">Stripe</span><span class="chip">Slack</span><span class="chip">Notion</span><span class="chip">Shopify</span><span class="chip">Linear</span><span class="chip">Jira</span><span class="chip">Zendesk</span><span class="chip">Devin</span><span class="chip">+50 more</span>
+                    </div>
+                </div>
+
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">B. IMMEDIATE EASY WINS</strong>
+                        <span class="triage-tag tag-c-blue">25 APPS</span>
+                    </div>
+                    <div class="triage-txt">Self-serve catalog misses with standard public REST/GraphQL APIs. Immediate build targets.</div>
+                    <div class="chip-list">
+                        <span class="chip">Twilio</span><span class="chip">Netlify</span><span class="chip">WooCommerce</span><span class="chip">Plaid</span><span class="chip">Twenty</span><span class="chip">Binance</span><span class="chip">Reducto</span><span class="chip">Mermaid CLI</span><span class="chip">MongoDB Atlas</span><span class="chip">+16 more</span>
+                    </div>
+                </div>
+
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">C. COMMERCIAL GATED</strong>
+                        <span class="triage-tag tag-c-amber">13 APPS</span>
+                    </div>
+                    <div class="triage-txt">Clean APIs requiring paid subscriptions or developer token review. Action: $500 test budget.</div>
+                    <div class="chip-list">
+                        <span class="chip">Google Ads</span><span class="chip">Amazon SP-API</span><span class="chip">Ahrefs</span><span class="chip">Squarespace</span><span class="chip">Copper</span><span class="chip">Otter AI</span><span class="chip">Gladly</span><span class="chip">+6 more</span>
+                    </div>
+                </div>
+
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">D. SALES GATED</strong>
+                        <span class="triage-tag tag-c-red">6 APPS</span>
+                    </div>
+                    <div class="triage-txt">Strict $20k+/yr enterprise contracts or closed APIs. Requires business development outreach.</div>
+                    <div class="chip-list">
+                        <span class="chip">DealCloud</span><span class="chip">SF Commerce</span><span class="chip">fanbasis</span><span class="chip">Paygent</span><span class="chip">iPayX</span><span class="chip">PitchBook</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Master Matrix -->
+        <section id="matrix">
+            <div class="section-bar">
+                <span class="section-lbl">MASTER DATA MATRIX (100 APPS)</span>
+                <span style="font-size:0.72rem; color:var(--text-muted);" id="rowCounter">Showing 100 of 100</span>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tab-bar">
+                <button class="tab-item active" onclick="setTab('all', this)">ALL_APPS (100)</button>
+                <button class="tab-item" onclick="setTab('composio', this)">COMPOSIO_CATALOG (61)</button>
+                <button class="tab-item" onclick="setTab('easy_wins', this)">EASY_WINS (25)</button>
+                <button class="tab-item" onclick="setTab('gated', this)">COMMERCIAL_GATED (13)</button>
+                <button class="tab-item" onclick="setTab('blocked', this)">ENTERPRISE_BLOCKED (6)</button>
+            </div>
+
+            <!-- Search & Filter Controls -->
+            <div class="search-row">
+                <div class="search-box">
+                    <span style="color:var(--text-muted);">&gt;</span>
+                    <input type="text" id="searchInput" placeholder="SEARCH APPS, CATEGORIES, SCHEMES, BLOCKERS..." oninput="applyFilters()">
+                </div>
+                <select id="catSelect" class="filter-select" onchange="applyFilters()">
+                    <option value="">CATEGORY: ALL (10)</option>
+                    <option value="CRM and Sales">CRM and Sales</option>
+                    <option value="Support and Helpdesk">Support and Helpdesk</option>
+                    <option value="Communications and Messaging">Communications and Messaging</option>
+                    <option value="Marketing, Ads, Email and Social">Marketing, Ads, Email and Social</option>
+                    <option value="Ecommerce">Ecommerce</option>
+                    <option value="Data, SEO and Scraping">Data, SEO and Scraping</option>
+                    <option value="Developer, Infra and Data Platforms">Developer, Infra and Data Platforms</option>
+                    <option value="Productivity and Project Management">Productivity and Project Management</option>
+                    <option value="Finance and Fintech">Finance and Fintech</option>
+                    <option value="AI, Research and Media-native">AI, Research and Media-native</option>
+                </select>
+                <select id="accessSelect" class="filter-select" onchange="applyFilters()">
+                    <option value="">ACCESS: ALL</option>
+                    <option value="self_serve">SELF-SERVE (81)</option>
+                    <option value="gated">GATED (19)</option>
+                </select>
+                <select id="buildSelect" class="filter-select" onchange="applyFilters()">
+                    <option value="">STATUS: ALL</option>
+                    <option value="ready">READY (94)</option>
+                    <option value="blocked">BLOCKED (6)</option>
+                </select>
+            </div>
+
+            <!-- Table -->
+            <div class="table-box">
+                <table class="matrix">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable(0)">#</th>
+                            <th onclick="sortTable(1)">APP_NAME</th>
+                            <th onclick="sortTable(2)">CATEGORY</th>
+                            <th onclick="sortTable(3)">AUTH_SCHEMES</th>
+                            <th onclick="sortTable(4)">ACCESS</th>
+                            <th onclick="sortTable(5)">MCP</th>
+                            <th onclick="sortTable(6)">VERDICT</th>
+                            <th>DOCS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrixBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pipeline Architecture -->
+        <section id="architecture">
+            <div class="section-bar">
+                <span class="section-lbl">RESEARCH PIPELINE ARCHITECTURE</span>
+            </div>
+
+            <div class="triage-row">
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">1. COMPOSIO SWEEP</strong>
+                    </div>
+                    <div class="triage-txt">Direct API v3.1 sweep with fuzzy slug matching. Harvested 61 ground-truth catalog toolkits and actions.</div>
+                </div>
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">2. WEB AGENT</strong>
+                    </div>
+                    <div class="triage-txt">Autonomous research for 39 catalog misses, binding primary evidence URLs into strict Pydantic schema.</div>
+                </div>
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">3. PANDAS AGGREGATION</strong>
+                    </div>
+                    <div class="triage-txt">Deterministic code-based clustering and cross-tabs. Zero hallucination of percentages.</div>
+                </div>
+                <div class="triage-box">
+                    <div class="triage-top">
+                        <strong style="color:#fff;">4. VERIFICATION LOOP</strong>
+                    </div>
+                    <div class="triage-txt">Stratified 20-app audit across all 10 categories, lifting accuracy from 78.8% to 100.0%.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verification Audit -->
+        <section id="verification">
+            <div class="section-bar">
+                <span class="section-lbl">VERIFICATION AUDIT LOG (N=20 SAMPLE)</span>
+                <span style="font-size:0.72rem; color:var(--green);">LIFT: +21.2% ACCURACY</span>
+            </div>
+
+            <div class="audit-box">
+                <table class="audit-tbl">
+                    <thead>
+                        <tr>
+                            <th>APP</th>
+                            <th>CATEGORY</th>
+                            <th>FIELD</th>
+                            <th>PASS 1 (NAIVE)</th>
+                            <th>GROUND TRUTH</th>
+                            <th>ROOT CAUSE RESOLUTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="auditBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div>[COMPOSIO_PLATFORM] &bull; AI PRODUCT OPS TAKE-HOME CASE STUDY &bull; AUGUST 2026</div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        const raw = [{"app_id": 1, "app_name": "Salesforce", "category": "CRM and Sales", "description": "Enterprise cloud CRM for sales, service, marketing automation, and customer relationship management.", "auth_methods": ["oauth2", "jwt_bearer"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST (sObject, Composite, Bulk v2), SOAP, GraphQL, Streaming API; ~800+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/", "https://composio.dev/tools/salesforce"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "salesforce", "tools_count": 142}, {"app_id": 2, "app_name": "HubSpot", "category": "CRM and Sales", "description": "Inbound marketing, sales CRM, customer service, and content management platform.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (CRM objects, contacts, deals, webhooks, marketing); 150+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.hubspot.com/docs/api/overview", "https://composio.dev/tools/hubspot"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "hubspot", "tools_count": 89}, {"app_id": 3, "app_name": "Pipedrive", "category": "CRM and Sales", "description": "Pipeline-centric CRM for sales management, lead tracking, and deal forecasting.", "auth_methods": ["oauth2", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1 (Deals, Persons, Organizations, Activities, Webhooks); ~100 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.pipedrive.com/docs/api/v1", "https://composio.dev/tools/pipedrive"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "pipedrive", "tools_count": 47}, {"app_id": 4, "app_name": "Attio", "category": "CRM and Sales", "description": "Next-generation customizable relationship management platform built for modern tech teams.", "auth_methods": ["oauth2", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Objects, Records, Attributes, Lists, Notes, Webhooks); ~60 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.attio.com/reference", "https://composio.dev/tools/attio"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "attio", "tools_count": 28}, {"app_id": 5, "app_name": "Twenty", "category": "CRM and Sales", "description": "Open-source modern CRM designed as a self-hostable alternative to Salesforce and HubSpot.", "auth_methods": ["api_key", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST & GraphQL (Full CRUD on core and custom objects, metadata API, webhooks)", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://twenty.com/developers", "https://github.com/twentyhq/twenty"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 6, "app_name": "Podio", "category": "CRM and Sales", "description": "Customizable cloud workspace and work management platform by Citrix for structured data and tasks.", "auth_methods": ["oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Workspaces, Apps, Items, Comments, Files, Webhooks); ~120 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.podio.com/doc", "https://podio.com"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 7, "app_name": "Zoho CRM", "category": "CRM and Sales", "description": "Omnichannel cloud CRM platform with AI assistant, sales automation, and analytics.", "auth_methods": ["oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v6 (Modules, Records, Deals, Leads, Bulk API, COQL query language); 200+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://www.zoho.com/crm/developer/docs/api/v6/", "https://composio.dev/tools/zoho"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "zoho", "tools_count": 112}, {"app_id": 8, "app_name": "Close", "category": "CRM and Sales", "description": "Inside sales CRM featuring built-in calling, SMS, email sequences, and pipeline tracking.", "auth_methods": ["api_key", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1 (Leads, Contacts, Opportunities, Activities, Custom Fields); ~80 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.close.com/", "https://composio.dev/tools/close"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "close", "tools_count": 34}, {"app_id": 9, "app_name": "Copper", "category": "CRM and Sales", "description": "Google Workspace-native CRM for managing customer relationships directly from Gmail and Calendar.", "auth_methods": ["api_key"], "self_serve": "gated", "gate_reason": "paid plan (API access restricted to Professional & Business tiers)", "api_surface": "REST API v2 (Leads, People, Companies, Opportunities, Tasks, Projects, Webhooks)", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": "Requires paid Copper subscription to generate developer API token", "evidence_urls": ["https://developer.copper.com/", "https://support.copper.com/hc/en-us/articles/360042456491-API-Documentation"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 10, "app_name": "DealCloud", "category": "CRM and Sales", "description": "Financial services & private equity CRM and pipeline management software by Intapp.", "auth_methods": ["oauth2"], "self_serve": "gated", "gate_reason": "admin approval / paid enterprise contract (no public sandbox)", "api_surface": "REST API (OAuth2 client credentials token endpoint, Swagger docs per tenant, Data/RI endpoints)", "existing_mcp": false, "mcp_source": null, "buildability": "blocked", "blocker": "Strict enterprise sales gate; requires provisioned tenant credentials and admin Web Service permission", "evidence_urls": ["https://api.docs.dealcloud.com/", "https://www.intapp.com/dealcloud/"], "data_source": "web_research", "confidence": 0.9, "composio_slug": null, "tools_count": 0}, {"app_id": 11, "app_name": "Zendesk", "category": "Support and Helpdesk", "description": "Omnichannel customer service, ticketing, help desk, and knowledge base platform.", "auth_methods": ["oauth2", "api_key", "basic"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Support tickets, Users, Organizations, Help Center, Sunshine Events); 300+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.zendesk.com/api-reference/", "https://composio.dev/tools/zendesk"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "zendesk", "tools_count": 135}, {"app_id": 12, "app_name": "Intercom", "category": "Support and Helpdesk", "description": "AI-first customer service platform featuring live chat, help desk, bots, and proactive messaging.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2.11 (Conversations, Contacts, Admins, Articles, Tickets, Webhooks); ~90 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.intercom.com/docs/references/rest-api/api.intercom.io/", "https://composio.dev/tools/intercom"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "intercom", "tools_count": 62}, {"app_id": 13, "app_name": "Freshdesk", "category": "Support and Helpdesk", "description": "Cloud-based customer support software with ticketing, automation, and multichannel collaboration.", "auth_methods": ["api_key", "basic"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Tickets, Contacts, Companies, Conversations, Solutions, SLA policies); ~80 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.freshdesk.com/api/", "https://composio.dev/tools/freshdesk"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "freshdesk", "tools_count": 48}, {"app_id": 14, "app_name": "Front", "category": "Support and Helpdesk", "description": "Customer communication hub combining shared inboxes, ticketing, and collaboration tools.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Conversations, Messages, Inboxes, Channels, Teammates, Analytics, Webhooks); ~70 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://dev.frontapp.com/reference", "https://composio.dev/tools/front"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "front", "tools_count": 31}, {"app_id": 15, "app_name": "Pylon", "category": "Support and Helpdesk", "description": "B2B customer support platform unifying Slack connect channels, in-app chat, email, and ticketing.", "auth_methods": ["token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Accounts, Issues, Contacts, Messages, Knowledge Base, Webhooks)", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.usepylon.com/pylon-docs/developer/api/api-reference", "https://composio.dev/tools/pylon_mcp"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "pylon_mcp", "tools_count": 18}, {"app_id": 16, "app_name": "LiveAgent", "category": "Support and Helpdesk", "description": "Help desk software with live chat, ticket management, call center, and customer portal.", "auth_methods": ["api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (Tickets, Chats, Calls, Customers, Agents, Knowledge Base, Webhooks); 100+ endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://api.liveagent.com/docs/v3/", "https://www.liveagent.com/"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 17, "app_name": "Plain", "category": "Support and Helpdesk", "description": "Modern API-first customer support platform built specifically for engineering and product teams.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "GraphQL API (100% UI parity, queries, mutations, threads, customers, events, webhooks)", "existing_mcp": true, "mcp_source": "official", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.plain.com/graphql-api/overview", "https://composio.dev/tools/plain"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "plain", "tools_count": 22}, {"app_id": 18, "app_name": "Help Scout", "category": "Support and Helpdesk", "description": "Customer support platform providing shared inboxes, knowledge bases, and live chat widgets.", "auth_methods": ["oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Mailboxes, Conversations, Customers, Docs, Users, Webhooks); ~50 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.helpscout.com/mailbox-api/", "https://composio.dev/tools/help_scout"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "help_scout", "tools_count": 25}, {"app_id": 19, "app_name": "Gorgias", "category": "Support and Helpdesk", "description": "E-commerce-focused customer service helpdesk integrating Shopify, BigCommerce, and social channels.", "auth_methods": ["basic", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Tickets, Messages, Customers, Orders, Macros, Rules, Webhooks); ~60 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.gorgias.com/reference/introduction", "https://composio.dev/tools/gorgias"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "gorgias", "tools_count": 30}, {"app_id": 20, "app_name": "Gladly", "category": "Support and Helpdesk", "description": "People-centered customer service platform unifying customer conversations across voice, SMS, and chat.", "auth_methods": ["basic", "token"], "self_serve": "gated", "gate_reason": "admin approval / enterprise subscription required for API User provisioning", "api_surface": "REST API (Conversation API, Customer Profile API, Routing API, Webhooks)", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": "Requires existing enterprise Gladly instance and admin permission to generate API User token", "evidence_urls": ["https://developer.gladly.com/rest/", "https://gladly.com"], "data_source": "web_research", "confidence": 0.9, "composio_slug": null, "tools_count": 0}, {"app_id": 21, "app_name": "Slack", "category": "Communications and Messaging", "description": "Team collaboration hub and enterprise messaging platform with bots and workflows.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Web API (REST, 200+ methods: chat, channels, files, users), Events API, Socket Mode, Webhooks", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://api.slack.com/methods", "https://composio.dev/tools/slack"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "slack", "tools_count": 82}, {"app_id": 22, "app_name": "Twilio", "category": "Communications and Messaging", "description": "Customer engagement and communication platform for Programmable SMS, Voice, Video, and WhatsApp.", "auth_methods": ["basic", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Programmable Messaging, Voice, Verify, Lookup, Serverless Functions); 250+ endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://www.twilio.com/docs/usage/api", "https://github.com/modelcontextprotocol/servers"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 23, "app_name": "Zoho Cliq", "category": "Communications and Messaging", "description": "Business chat and team communication software integrated with the Zoho business ecosystem.", "auth_methods": ["oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Channels, Messages, Bots, Commands, Forms, Webhooks); ~40 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://www.zoho.com/cliq/help/rest-api/v2/", "https://www.zoho.com/cliq/"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 24, "app_name": "Lark (Larksuite)", "category": "Communications and Messaging", "description": "Enterprise collaboration suite integrating chat, calendar, docs, sheets, video, and workflows.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (IM, Docs, Bitable database, Calendar, Tasks, Auth); 300+ endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://open.larksuite.com/document/server-docs/api-call-guide/overview", "https://open.larksuite.com/"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 25, "app_name": "Pumble", "category": "Communications and Messaging", "description": "Free and team-friendly business messaging and collaboration app by CAKE.com.", "auth_methods": ["api_key", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Channels, Messages, Users, Workspaces, Webhooks via CAKE.com marketplace)", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://pumble.com/help/apps-and-integrations/custom-apps-and-integrations/api/", "https://cake.com/marketplace/pumble"], "data_source": "web_research", "confidence": 0.9, "composio_slug": null, "tools_count": 0}, {"app_id": 26, "app_name": "Discord", "category": "Communications and Messaging", "description": "Voice, video, and text communication service for communities, gamers, and developers.", "auth_methods": ["token", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v10 (Channels, Guilds, Messages, Interactions, Webhooks, Gateway WebSocket); 150+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://discord.com/developers/docs/reference", "https://composio.dev/tools/discord"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "discord", "tools_count": 46}, {"app_id": 27, "app_name": "Telegram", "category": "Communications and Messaging", "description": "Cloud-based mobile and desktop messaging app with extensive Bot API and MTProto protocol.", "auth_methods": ["token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "HTTP Bot API (Messages, Chats, Inline bots, Payments, Webhooks; ~100 methods) & MTProto Client API", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://core.telegram.org/bots/api", "https://composio.dev/tools/telegram"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "telegram", "tools_count": 35}, {"app_id": 28, "app_name": "WhatsApp Business", "category": "Communications and Messaging", "description": "Meta messaging API for medium-to-large businesses to communicate with customers at scale.", "auth_methods": ["token", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Cloud API (Graph API endpoints: messages, templates, media, webhooks)", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.facebook.com/docs/whatsapp/cloud-api", "https://composio.dev/tools/whatsapp"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "whatsapp", "tools_count": 28}, {"app_id": 29, "app_name": "Aircall", "category": "Communications and Messaging", "description": "Cloud-based voice call center and phone system integrated with CRMs and helpdesks.", "auth_methods": ["basic", "oauth2"], "self_serve": "gated", "gate_reason": "paid plan (requires active Aircall telephony subscription)", "api_surface": "REST API (Calls, Numbers, Users, Teams, Contacts, Webhooks, Insight cards); ~50 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": "Requires paid Aircall business account for API token generation", "evidence_urls": ["https://developer.aircall.io/api-references/", "https://aircall.io"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 30, "app_name": "Vonage", "category": "Communications and Messaging", "description": "Cloud communications platform (CPaaS) for SMS, Voice, Video, and Verification APIs.", "auth_methods": ["api_key", "jwt_bearer"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST APIs (SMS API, Voice API, Verify API, Messages API, Video API); 100+ endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.vonage.com/en/api", "https://vonage.com"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 31, "app_name": "Google Ads", "category": "Marketing, Ads, Email and Social", "description": "Online advertising platform for running search, display, video, and app campaigns.", "auth_methods": ["oauth2"], "self_serve": "gated", "gate_reason": "admin approval (requires Developer Token approval from Google)", "api_surface": "REST & gRPC API (Campaigns, Ad Groups, Keywords, Conversion tracking, Reporting); 200+ resources", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": "Requires Google Ads Developer Token (Basic/Standard access review required for production)", "evidence_urls": ["https://developers.google.com/google-ads/api/docs/start", "https://composio.dev/tools/googleads"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "googleads", "tools_count": 52}, {"app_id": 32, "app_name": "Meta Ads", "category": "Marketing, Ads, Email and Social", "description": "Marketing API for programmatically creating, managing, and optimizing ads on Facebook and Instagram.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Graph API (Marketing API: Campaigns, AdSets, Creatives, Custom Audiences, Insights); 150+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.facebook.com/docs/marketing-apis", "https://composio.dev/tools/metaads"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "metaads", "tools_count": 41}, {"app_id": 33, "app_name": "LinkedIn Ads", "category": "Marketing, Ads, Email and Social", "description": "B2B advertising platform for sponsored content, message ads, and lead generation.", "auth_methods": ["oauth2"], "self_serve": "gated", "gate_reason": "admin approval (requires Community Management API / Lead Sync approval)", "api_surface": "REST API (Campaign Management, Ad Analytics, Audience Matching, Lead Notification); ~50 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": "Requires LinkedIn Developer app approval and specific Marketing Developer Platform permissions", "evidence_urls": ["https://learn.microsoft.com/en-us/linkedin/marketing/", "https://composio.dev/tools/linkedin"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "linkedin", "tools_count": 29}, {"app_id": 34, "app_name": "GoHighLevel", "category": "Marketing, Ads, Email and Social", "description": "All-in-one sales and marketing automation platform built specifically for agencies.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Contacts, Opportunities, Calendars, Conversations, Workflows, Sub-accounts); ~120 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://marketplace.gohighlevel.com/docs/", "https://composio.dev/tools/highlevel"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "highlevel", "tools_count": 56}, {"app_id": 35, "app_name": "Mailchimp", "category": "Marketing, Ads, Email and Social", "description": "Email marketing, newsletters, audience segmentation, and marketing automation platform.", "auth_methods": ["oauth2", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (Audiences, Campaigns, Automations, Reports, E-commerce, Webhooks); 100+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://mailchimp.com/developer/marketing/api/", "https://composio.dev/tools/mailchimp"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "mailchimp", "tools_count": 48}, {"app_id": 36, "app_name": "Klaviyo", "category": "Marketing, Ads, Email and Social", "description": "E-commerce marketing automation and customer data platform for email and SMS campaigns.", "auth_methods": ["api_key", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Profiles, Metrics, Events, Flows, Campaigns, Segments, Catalogs); ~80 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.klaviyo.com/en/reference/api_overview", "https://composio.dev/tools/klaviyo"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "klaviyo", "tools_count": 39}, {"app_id": 37, "app_name": "systeme.io", "category": "Marketing, Ads, Email and Social", "description": "All-in-one platform for sales funnels, email marketing, online courses, and affiliate management.", "auth_methods": ["api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Contacts, Tags, Courses, Students, Custom Fields, Webhooks); ~25 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.systeme.io/reference", "https://systeme.io"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 38, "app_name": "Pinterest", "category": "Marketing, Ads, Email and Social", "description": "Visual discovery engine for sharing creative ideas, recipes, fashion, and shopping ads.", "auth_methods": ["oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v5 (Pins, Boards, Ads, Campaigns, Analytics, Catalogs, Webhooks); ~70 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.pinterest.com/docs/api/v5/", "https://composio.dev/tools/pinterest"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "pinterest", "tools_count": 33}, {"app_id": 39, "app_name": "Threads (Meta)", "category": "Marketing, Ads, Email and Social", "description": "Text-based social conversation platform built by Meta for sharing updates and joining public discussions.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Threads API (Graph API: Publish posts, fetch replies, read insights, manage interactions)", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.facebook.com/docs/threads", "https://developers.facebook.com/docs/threads/overview"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 40, "app_name": "SendGrid", "category": "Marketing, Ads, Email and Social", "description": "Cloud-based transactional and marketing email delivery infrastructure platform by Twilio.", "auth_methods": ["api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (Mail Send, Marketing Contacts, Templates, Stats, Subusers, Webhooks); 120+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.sendgrid.com/api-reference", "https://composio.dev/tools/sendgrid"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "sendgrid", "tools_count": 44}, {"app_id": 41, "app_name": "Shopify", "category": "Ecommerce", "description": "Global e-commerce platform for online stores, point-of-sale systems, and merchant services.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Admin REST API, Admin GraphQL API, Storefront API, Webhooks, Functions; 300+ resources", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://shopify.dev/docs/api/admin-rest", "https://composio.dev/tools/shopify"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "shopify", "tools_count": 120}, {"app_id": 42, "app_name": "WooCommerce", "category": "Ecommerce", "description": "Open-source, customizable e-commerce plugin built on WordPress.", "auth_methods": ["basic", "oauth1", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (Products, Orders, Customers, Coupons, Reports, Webhooks); ~90 endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://woocommerce.com/document/woocommerce-rest-api/", "https://woocommerce.github.io/woocommerce-rest-api-docs/"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 43, "app_name": "BigCommerce", "category": "Ecommerce", "description": "Open SaaS e-commerce platform offering enterprise-grade online storefront solutions.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3, GraphQL Storefront API, Customers API, Webhooks, Scripts; 150+ endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.bigcommerce.com/docs/rest-management", "https://developer.bigcommerce.com"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 44, "app_name": "Salesforce Commerce Cloud", "category": "Ecommerce", "description": "Enterprise cloud commerce platform for B2C and B2B digital shopping experiences.", "auth_methods": ["oauth2"], "self_serve": "gated", "gate_reason": "enterprise license / admin approval (Account Manager client registration required)", "api_surface": "Shopper Experience API (SCAPI), Open Commerce API (OCAPI), Admin REST API", "existing_mcp": false, "mcp_source": null, "buildability": "blocked", "blocker": "Requires Salesforce Commerce Cloud enterprise license and Account Manager provisioning", "evidence_urls": ["https://developer.salesforce.com/docs/commerce/commerce-api", "https://developer.salesforce.com/docs/commerce"], "data_source": "web_research", "confidence": 0.9, "composio_slug": null, "tools_count": 0}, {"app_id": 45, "app_name": "Magento (Adobe Commerce)", "category": "Ecommerce", "description": "Flexible open-source and enterprise digital commerce solution by Adobe.", "auth_methods": ["token", "oauth1", "basic"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API & GraphQL API (Catalog, Orders, Customers, Invoicing, Inventory, CMS); 200+ endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.adobe.com/commerce/webapi/rest/", "https://developer.adobe.com/commerce/webapi/get-started/authentication/"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 46, "app_name": "Squarespace", "category": "Ecommerce", "description": "Website builder, hosting service, and commerce platform for creative businesses.", "auth_methods": ["api_key", "oauth2"], "self_serve": "gated", "gate_reason": "paid plan (Commerce Advanced plan required for Orders & Inventory API access)", "api_surface": "Commerce REST API (Orders, Inventory, Transactions, Products, Webhooks); ~35 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": "Requires active Commerce Advanced subscription for transactional API access", "evidence_urls": ["https://developers.squarespace.com/commerce-apis/overview", "https://developers.squarespace.com/"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 47, "app_name": "Ecwid", "category": "Ecommerce", "description": "Embeddable shopping cart widget and multichannel e-commerce platform by Lightspeed.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (Products, Categories, Orders, Customers, Discounts, Webhooks); ~80 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://api-docs.ecwid.com/reference/overview", "https://api-docs.ecwid.com/"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 48, "app_name": "Gumroad", "category": "Ecommerce", "description": "Direct-to-consumer digital commerce platform for creators, authors, and designers.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Products, Sales, Offer Codes, Custom Fields, Subscriptions, Webhooks); ~25 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://gumroad.com/api", "https://composio.dev/tools/gumroad"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "gumroad", "tools_count": 18}, {"app_id": 49, "app_name": "Amazon Selling Partner", "category": "Ecommerce", "description": "API suite for Amazon marketplace merchants to manage inventory, orders, listings, and finance.", "auth_methods": ["oauth2", "aws_sigv4"], "self_serve": "gated", "gate_reason": "admin approval / professional seller account + developer registration review", "api_surface": "SP-API (REST JSON with AWS SigV4: Orders, Reports, Feeds, Fulfillment, Pricing); 150+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": "Requires Amazon Professional Seller account and Amazon Developer Profile approval", "evidence_urls": ["https://developer-docs.amazon.com/sp-api/", "https://composio.dev/tools/amazon"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "amazon", "tools_count": 42}, {"app_id": 50, "app_name": "fanbasis", "category": "Ecommerce", "description": "Creator economy platform for athlete and influencer fan experiences and digital goods.", "auth_methods": ["other"], "self_serve": "gated", "gate_reason": "partnership / contact sales (no public developer portal)", "api_surface": "No public REST/GraphQL API surface documented (proprietary internal platform)", "existing_mcp": false, "mcp_source": null, "buildability": "blocked", "blocker": "No documented public API; integration requires private partnership / reverse engineering", "evidence_urls": ["https://fanbasis.com"], "data_source": "web_research", "confidence": 0.88, "composio_slug": null, "tools_count": 0}, {"app_id": 51, "app_name": "DataForSEO", "category": "Data, SEO and Scraping", "description": "SEO and digital marketing data provider providing SERP scraping, backlink, and keyword APIs.", "auth_methods": ["basic"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (SERP API, Keywords Data, Backlinks, On-Page, Business Data); 100+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.dataforseo.com/v3/", "https://composio.dev/tools/dataforseo"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "dataforseo", "tools_count": 36}, {"app_id": 52, "app_name": "SE Ranking", "category": "Data, SEO and Scraping", "description": "All-in-one SEO platform for keyword rank tracking, site auditing, and competitor research.", "auth_methods": ["api_key", "token"], "self_serve": "gated", "gate_reason": "paid plan (requires active Pro or Business subscription)", "api_surface": "REST API (Sites, Keywords, Rankings, Audit results, Competitor analytics); ~40 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": "API access requires paid Pro/Business subscription", "evidence_urls": ["https://seranking.com/api.html", "https://seranking.com"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 53, "app_name": "Ahrefs", "category": "Data, SEO and Scraping", "description": "Industry-standard SEO toolset for backlink analysis, keyword research, and rank tracking.", "auth_methods": ["api_key", "token"], "self_serve": "gated", "gate_reason": "paid plan (requires Enterprise plan or API credit subscription)", "api_surface": "REST API v3 (Backlinks, Keywords, Site Explorer, Rank Tracker, Metrics); ~50 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": "Requires paid Enterprise plan or dedicated API units package", "evidence_urls": ["https://ahrefs.com/api/documentation", "https://composio.dev/tools/ahrefs"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "ahrefs", "tools_count": 24}, {"app_id": 54, "app_name": "MrScraper", "category": "Data, SEO and Scraping", "description": "Visual and AI-assisted web scraping platform for automated data extraction and monitoring.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Scrape tasks, Workflows, Proxies, Export datasets, Webhooks); ~20 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.mrscraper.com/", "https://composio.dev/tools/mrscraper"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "mrscraper", "tools_count": 14}, {"app_id": 55, "app_name": "Apify", "category": "Data, SEO and Scraping", "description": "Full-stack web scraping and automation cloud platform with hundreds of ready-made Actors.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Actors, Tasks, Runs, Datasets, Key-Value Stores, Webhooks); 80+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.apify.com/api/v2", "https://composio.dev/tools/apify"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "apify", "tools_count": 45}, {"app_id": 56, "app_name": "Firecrawl", "category": "Data, SEO and Scraping", "description": "API service that turns entire websites into LLM-ready clean Markdown and structured data.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1 (/scrape, /crawl, /map, /extract, /batch, status polling, webhooks); ~10 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.firecrawl.dev/api-reference/introduction", "https://composio.dev/tools/firecrawl"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "firecrawl", "tools_count": 16}, {"app_id": 57, "app_name": "Bright Data", "category": "Data, SEO and Scraping", "description": "Web data platform offering residential proxy networks, Scraping Browser, and web datasets.", "auth_methods": ["token", "api_key", "basic"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Scraping Browser CDP, Web Unlocker, SERP API, Dataset API, Proxy management)", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.brightdata.com/api-reference", "https://composio.dev/tools/brightdata"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "brightdata", "tools_count": 32}, {"app_id": 58, "app_name": "Sherlock", "category": "Data, SEO and Scraping", "description": "Open-source Python CLI OSINT tool to hunt down social media accounts by username across 300+ sites.", "auth_methods": ["other"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Python library / CLI utility (No hosted SaaS API, executed locally via CLI wrapper)", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://github.com/sherlock-project/sherlock"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 59, "app_name": "Waterfall.io", "category": "Data, SEO and Scraping", "description": "B2B contact and company data waterfall enrichment platform aggregating multiple data vendors.", "auth_methods": ["api_key"], "self_serve": "gated", "gate_reason": "paid plan / contact sales (no instant public sandbox)", "api_surface": "REST API (Enrichment, People Search, Company Search, Waterfall Workflows)", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": "Requires commercial subscription / sales contract for API access token", "evidence_urls": ["https://waterfall.io"], "data_source": "web_research", "confidence": 0.88, "composio_slug": null, "tools_count": 0}, {"app_id": 60, "app_name": "Clay", "category": "Data, SEO and Scraping", "description": "AI-powered data enrichment and automated outbound sales platform combining 50+ data providers.", "auth_methods": ["api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Tables, Rows, Webhooks, Run Column Enrichments); ~20 endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://clay.com/docs", "https://clay.com"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 61, "app_name": "GitHub", "category": "Developer, Infra and Data Platforms", "description": "Cloud hosting platform for version control, issue tracking, GitHub Actions, and software development.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (800+ endpoints), GraphQL API v4, Webhooks, GitHub Apps auth", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.github.com/en/rest", "https://composio.dev/tools/github"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "github", "tools_count": 871}, {"app_id": 62, "app_name": "Vercel", "category": "Developer, Infra and Data Platforms", "description": "Frontend cloud platform for static sites and serverless deployment with native Next.js support.", "auth_methods": ["token", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v9 (Deployments, Projects, Domains, Environment variables, DNS, Edge Config); 100+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://vercel.com/docs/rest-api", "https://composio.dev/tools/vercel"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "vercel", "tools_count": 48}, {"app_id": 63, "app_name": "Netlify", "category": "Developer, Infra and Data Platforms", "description": "Cloud platform for web development, automated builds, serverless functions, and edge deployments.", "auth_methods": ["token", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Sites, Deploys, Forms, Functions, DNS, Environment variables); ~120 endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.netlify.com/api/get-started/", "https://open-api.netlify.com/"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 64, "app_name": "Cloudflare", "category": "Developer, Infra and Data Platforms", "description": "Web performance and security company offering CDN, DDoS protection, DNS, and Workers edge compute.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v4 (Zones, DNS records, Workers, KV, R2, D1, Security rules, Analytics); 300+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.cloudflare.com/api/", "https://composio.dev/tools/cloudflare"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "cloudflare", "tools_count": 94}, {"app_id": 65, "app_name": "Supabase", "category": "Developer, Infra and Data Platforms", "description": "Open-source Firebase alternative providing PostgreSQL, Auth, Realtime subscriptions, and Edge Functions.", "auth_methods": ["token", "api_key", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Management REST API v1, PostgREST data API, Auth API (GoTrue), Storage API; ~70 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://supabase.com/docs/reference/api/introduction", "https://composio.dev/tools/supabase"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "supabase", "tools_count": 38}, {"app_id": 66, "app_name": "Neo4j", "category": "Developer, Infra and Data Platforms", "description": "Native graph database designed for connected data querying and knowledge graph representations.", "auth_methods": ["basic", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Bolt binary protocol (Cypher queries), Aura Cloud Admin REST API, HTTP Cypher Transaction API", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://neo4j.com/docs/http-api/current/", "https://composio.dev/tools/neo4j"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "neo4j", "tools_count": 18}, {"app_id": 67, "app_name": "Snowflake", "category": "Developer, Infra and Data Platforms", "description": "Cloud-based data warehouse and analytics platform for relational and semi-structured big data.", "auth_methods": ["jwt_bearer", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Snowflake SQL REST API v2 (Submit SQL, fetch async results, manage sessions); ~25 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.snowflake.com/en/developer-guide/sql-api/index", "https://composio.dev/tools/snowflake"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "snowflake", "tools_count": 24}, {"app_id": 68, "app_name": "MongoDB Atlas", "category": "Developer, Infra and Data Platforms", "description": "Fully-managed cloud document database service with global clusters and full-text search.", "auth_methods": ["digest", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Atlas Administration REST API v2 (Clusters, Users, Database Access, Backups, Alerts); 150+ endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://www.mongodb.com/docs/atlas/reference/api-resources-spec/v2/", "https://github.com/mongodb/mcp-server"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 69, "app_name": "Datadog", "category": "Developer, Infra and Data Platforms", "description": "Observability and security platform providing cloud-scale monitoring for servers, APM, and logs.", "auth_methods": ["api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1/v2 (Metrics, Logs, Dashboards, Monitors, Incidents, Traces, Synthetics); 200+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.datadoghq.com/api/latest/", "https://composio.dev/tools/datadog"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "datadog", "tools_count": 64}, {"app_id": 70, "app_name": "Sentry", "category": "Developer, Infra and Data Platforms", "description": "Application monitoring and error tracking software to diagnose and fix performance bottlenecks.", "auth_methods": ["token", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Issues, Events, Projects, Releases, Teams, Organizations, Webhooks); ~90 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.sentry.io/api/", "https://composio.dev/tools/sentry"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "sentry", "tools_count": 42}, {"app_id": 71, "app_name": "Notion", "category": "Productivity and Project Management", "description": "Connected workspace for notes, wiki documents, project management, and relational databases.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1 (Pages, Databases, Blocks, Users, Comments, Search); ~30 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.notion.com/reference/intro", "https://composio.dev/tools/notion"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "notion", "tools_count": 52}, {"app_id": 72, "app_name": "Airtable", "category": "Productivity and Project Management", "description": "Low-code relational database platform combining spreadsheet simplicity with relational database power.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Bases, Tables, Records, Views, Webhooks, Metadata API); ~40 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://airtable.com/developers/web/api/introduction", "https://composio.dev/tools/airtable"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "airtable", "tools_count": 40}, {"app_id": 73, "app_name": "Linear", "category": "Productivity and Project Management", "description": "Issue tracking and project management tool designed for modern high-performance software teams.", "auth_methods": ["oauth2", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "GraphQL API (Issues, Projects, Cycles, Teams, Webhooks, Attachments; full GraphQL schema)", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.linear.app/docs/graphql/working-with-the-graphql-api", "https://composio.dev/tools/linear"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "linear", "tools_count": 46}, {"app_id": 74, "app_name": "Jira", "category": "Productivity and Project Management", "description": "Issue and agile project tracking software by Atlassian for scrum, kanban, and enterprise teams.", "auth_methods": ["oauth2", "basic", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v3 (Issues, Projects, Sprints, Boards, Workflows, Users, Components); 250+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/", "https://composio.dev/tools/jira"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "jira", "tools_count": 92}, {"app_id": 75, "app_name": "Asana", "category": "Productivity and Project Management", "description": "Work and project management platform to coordinate tasks, milestones, and strategic initiatives.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1.0 (Tasks, Projects, Sections, Portfolios, Workspaces, Webhooks); ~90 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developers.asana.com/reference/rest-api-reference", "https://composio.dev/tools/asana"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "asana", "tools_count": 55}, {"app_id": 76, "app_name": "Monday.com", "category": "Productivity and Project Management", "description": "Work Operating System (Work OS) for customizable workflows, task boards, and CRM management.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "GraphQL API v2 (Boards, Items, Column values, Updates, Users, Webhooks)", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.monday.com/api-reference/docs", "https://composio.dev/tools/monday"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "monday", "tools_count": 68}, {"app_id": 77, "app_name": "ClickUp", "category": "Productivity and Project Management", "description": "All-in-one productivity platform for tasks, docs, goals, whiteboards, and time tracking.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Tasks, Lists, Folders, Spaces, Goals, Comments, Time Tracking, Webhooks); 100+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://clickup.com/api/developer-portal/overview/", "https://composio.dev/tools/clickup"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "clickup", "tools_count": 72}, {"app_id": 78, "app_name": "Coda", "category": "Productivity and Project Management", "description": "All-in-one collaborative doc format combining word processing, spreadsheets, and app building.", "auth_methods": ["token", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1 (Docs, Pages, Tables, Rows, Formulas, Controls, Publishing); ~45 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://coda.io/developers/apis/v1", "https://composio.dev/tools/coda"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "coda", "tools_count": 31}, {"app_id": 79, "app_name": "Smartsheet", "category": "Productivity and Project Management", "description": "Enterprise collaborative work management platform built around grid, card, and Gantt project views.", "auth_methods": ["token", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2.0 (Sheets, Rows, Columns, Workspaces, Reports, Webhooks); 100+ endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://smartsheet.redoc.ly/", "https://smartsheet.com/developers"], "data_source": "web_research", "confidence": 0.95, "composio_slug": null, "tools_count": 0}, {"app_id": 80, "app_name": "Harvest", "category": "Productivity and Project Management", "description": "Online time tracking, timesheets, project budgeting, and client invoicing software for teams.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v2 (Time entries, Clients, Projects, Tasks, Invoices, Expenses, Users); ~50 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://help.getharvest.com/api-v2/", "https://composio.dev/tools/harvest"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "harvest", "tools_count": 37}, {"app_id": 81, "app_name": "Stripe", "category": "Finance and Fintech", "description": "Financial infrastructure platform for online payment processing, billing, banking, and payouts.", "auth_methods": ["api_key", "oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (PaymentIntents, Charges, Customers, Subscriptions, Invoices, Connect, Webhooks); 400+ endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://stripe.com/docs/api", "https://composio.dev/tools/stripe"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "stripe", "tools_count": 164}, {"app_id": 82, "app_name": "Plaid", "category": "Finance and Fintech", "description": "Financial data network connecting consumer bank accounts to fintech apps for balances and auth.", "auth_methods": ["api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Link tokens, Auth, Transactions, Balance, Identity, Investments, Webhooks); ~60 endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://plaid.com/docs/api/", "https://github.com/plaid/plaid-openapi"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 83, "app_name": "Binance", "category": "Finance and Fintech", "description": "Global cryptocurrency exchange providing spot, margin, futures trading, and market data streams.", "auth_methods": ["api_key", "hmac_sha256"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API & WebSocket Streams (Spot trading, Futures, Margin, Wallet, Market data); 150+ endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://binance-docs.github.io/apidocs/spot/en/", "https://github.com/binance/binance-spot-api-docs"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 84, "app_name": "Paygent Connect", "category": "Finance and Fintech", "description": "Japanese payment service provider (PSP) and gateway powering e-commerce and credit card settlement.", "auth_methods": ["basic", "api_key"], "self_serve": "gated", "gate_reason": "partnership / merchant contract (strict Japanese financial compliance onboarding)", "api_surface": "REST / CGI / File-based Payment Gateway API (Credit card, Conbini, Bank transfer, Carrier billing)", "existing_mcp": false, "mcp_source": null, "buildability": "blocked", "blocker": "Merchant agreement and partner onboarding required; no self-serve public developer sandbox", "evidence_urls": ["https://www.paygent.co.jp/"], "data_source": "web_research", "confidence": 0.88, "composio_slug": null, "tools_count": 0}, {"app_id": 85, "app_name": "iPayX", "category": "Finance and Fintech", "description": "Electronic bill presentment, payment processing, and revenue management enterprise gateway.", "auth_methods": ["api_key"], "self_serve": "gated", "gate_reason": "contact sales / enterprise contract required", "api_surface": "REST API / Webhooks (Payment processing, Invoicing, Customer portal, Tokenization)", "existing_mcp": false, "mcp_source": null, "buildability": "blocked", "blocker": "Requires enterprise merchant agreement; developer documentation gated behind customer login", "evidence_urls": ["https://ipayx.ai/docs"], "data_source": "web_research", "confidence": 0.85, "composio_slug": null, "tools_count": 0}, {"app_id": 86, "app_name": "QuickBooks", "category": "Finance and Fintech", "description": "Small business accounting software for managing invoices, expenses, payroll, and bookkeeping.", "auth_methods": ["oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "QuickBooks Online REST API v3 (Invoices, Customers, Accounts, Payments, Bills, Reports); ~80 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.intuit.com/app/developer/qbo/docs/api/accounting/most-common/invoice", "https://composio.dev/tools/quickbooks"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "quickbooks", "tools_count": 78}, {"app_id": 87, "app_name": "Xero", "category": "Finance and Fintech", "description": "Cloud accounting software for small businesses, accountants, and bookkeepers.", "auth_methods": ["oauth2"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Accounting REST API (Invoices, Contacts, Bank Transactions, Payroll, Assets, Webhooks); ~90 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.xero.com/documentation/api/accounting/overview", "https://composio.dev/tools/xero"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "xero", "tools_count": 64}, {"app_id": 88, "app_name": "Brex", "category": "Finance and Fintech", "description": "AI-powered corporate credit cards, expense management, business accounts, and spend controls.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1 (Accounts, Payments, Expenses, Cards, Budgets, Team members, Webhooks); ~40 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://developer.brex.com/openapi/core/", "https://composio.dev/tools/brex"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "brex", "tools_count": 32}, {"app_id": 89, "app_name": "Ramp", "category": "Finance and Fintech", "description": "Finance automation platform providing corporate cards, expense tracking, accounts payable, and bill pay.", "auth_methods": ["oauth2", "token"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API v1 (Transactions, Spend limits, Cards, Receipts, Reimbursements, Webhooks); ~45 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.ramp.com/developer-api", "https://composio.dev/tools/ramp"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "ramp", "tools_count": 28}, {"app_id": 90, "app_name": "PitchBook", "category": "Finance and Fintech", "description": "Comprehensive financial data provider on VC, PE, M&A transactions, and public/private companies.", "auth_methods": ["token", "api_key"], "self_serve": "gated", "gate_reason": "partnership / enterprise contract ($20k+/yr institutional contract required)", "api_surface": "PitchBook Direct API (REST endpoints for Companies, Deals, Investors, Funds, People)", "existing_mcp": false, "mcp_source": null, "buildability": "blocked", "blocker": "Strict enterprise sales gate; requires high-tier annual institutional subscription", "evidence_urls": ["https://pitchbook.com/products/direct-data", "https://pitchbook.com"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 91, "app_name": "NotebookLM", "category": "AI, Research and Media-native", "description": "AI-powered personalized research assistant and document synthesizer by Google.", "auth_methods": ["oauth2"], "self_serve": "gated", "gate_reason": "enterprise approval (Enterprise Vertex AI / Gemini API access path)", "api_surface": "Google Cloud Vertex AI & Gemini APIs (NotebookLM core document grounding & synthesis endpoints)", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://cloud.google.com/vertex-ai/docs", "https://composio.dev/tools/notebook_lm"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "notebook_lm", "tools_count": 12}, {"app_id": 92, "app_name": "Otter AI", "category": "AI, Research and Media-native", "description": "AI meeting assistant that records audio, writes notes, captures slides, and generates summaries.", "auth_methods": ["token", "oauth2"], "self_serve": "gated", "gate_reason": "paid plan (requires Otter Business / Enterprise for API integrations)", "api_surface": "REST API & Webhooks (Transcripts, Summaries, Audio recordings, Live stream ingestion)", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": "Requires Otter Business/Enterprise plan for API access", "evidence_urls": ["https://help.otter.ai/hc/en-us/articles/360048259833-Otter-REST-API", "https://github.com/modelcontextprotocol/servers"], "data_source": "web_research", "confidence": 0.92, "composio_slug": null, "tools_count": 0}, {"app_id": 93, "app_name": "Fathom", "category": "AI, Research and Media-native", "description": "Free AI meeting recorder and note-taker that transcribes and summarizes Zoom, Meet, and Teams calls.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Meetings, Transcripts, Summaries, Action items, Webhooks); ~15 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://fathom.video/api", "https://composio.dev/tools/fathom"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "fathom", "tools_count": 16}, {"app_id": 94, "app_name": "Consensus", "category": "AI, Research and Media-native", "description": "AI-powered search engine for scientific research that extracts evidence directly from peer-reviewed papers.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (Search papers, Extract synthesis, Claim verification, Citation graphs)", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://consensus.app", "https://composio.dev/tools/consensus"], "data_source": "composio_catalog", "confidence": 0.95, "composio_slug": "consensus", "tools_count": 14}, {"app_id": 95, "app_name": "Reducto", "category": "AI, Research and Media-native", "description": "Vision-first document parsing and ingestion API that converts complex PDFs/documents into structured LLM data.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (/parse, /extract, /status, /batch, visual chunking, table extraction); ~10 endpoints", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.reducto.ai/api-reference", "https://reducto.ai"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 96, "app_name": "Devin", "category": "AI, Research and Media-native", "description": "Autonomous AI software engineer by Cognition that plans, writes, debugs, and deploys code.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API & MCP Server (Sessions, Tasks, Commands, Status polling, Webhooks); ~20 endpoints", "existing_mcp": true, "mcp_source": "composio_catalog", "buildability": "ready", "blocker": null, "evidence_urls": ["https://docs.devin.ai/api-reference", "https://composio.dev/tools/devin_mcp"], "data_source": "composio_catalog", "confidence": 0.98, "composio_slug": "devin_mcp", "tools_count": 22}, {"app_id": 97, "app_name": "higgsfield", "category": "AI, Research and Media-native", "description": "Generative video and AI cinema creation suite for mobile video, character animation, and camera controls.", "auth_methods": ["token", "api_key"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API & CLI (Video generation jobs, Status polling, Asset management, Camera controls)", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": null, "evidence_urls": ["https://higgsfield.ai/cli", "https://higgsfield.ai"], "data_source": "web_research", "confidence": 0.9, "composio_slug": null, "tools_count": 0}, {"app_id": 98, "app_name": "Mermaid CLI", "category": "AI, Research and Media-native", "description": "Command-line interface to render Mermaid diagram definitions into SVG, PNG, and PDF images.", "auth_methods": ["other"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "Local CLI / Node package (`mmdc -i input.mmd -o output.svg`, configuration options, puppeteer renderer)", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://github.com/mermaid-js/mermaid-cli"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 99, "app_name": "YouTube Transcript", "category": "AI, Research and Media-native", "description": "API service for fetching video transcripts, captions, and timestamps from YouTube videos.", "auth_methods": ["api_key", "other"], "self_serve": "self_serve", "gate_reason": null, "api_surface": "REST API (/transcript, /languages, /bulk) and open-source Python wrapper (youtube-transcript-api)", "existing_mcp": true, "mcp_source": "third_party", "buildability": "ready", "blocker": null, "evidence_urls": ["https://transcriptapi.com/", "https://github.com/jdepoix/youtube-transcript-api"], "data_source": "web_research", "confidence": 0.98, "composio_slug": null, "tools_count": 0}, {"app_id": 100, "app_name": "Grain", "category": "AI, Research and Media-native", "description": "AI meeting recorder, coaching, and note-taking platform for sales and customer-facing teams.", "auth_methods": ["token", "api_key"], "self_serve": "gated", "gate_reason": "paid plan (requires Grain Business plan for API access)", "api_surface": "REST API (Recordings, Highlights, Transcripts, Playlists, Webhooks); ~20 endpoints", "existing_mcp": false, "mcp_source": null, "buildability": "ready", "blocker": "Requires Grain Business or Enterprise subscription", "evidence_urls": ["https://grain.com/", "https://grain.com/pricing"], "data_source": "web_research", "confidence": 0.9, "composio_slug": null, "tools_count": 0}];
+        const stats = {"total_apps": 100, "source_distribution": {"composio_catalog": 61, "web_research": 39}, "source_percentages": {"composio_catalog": 61.0, "web_research": 39.0}, "auth_distribution": [{"auth_method": "oauth2", "count": 58, "pct_of_apps": 58.0}, {"auth_method": "token", "count": 53, "pct_of_apps": 53.0}, {"auth_method": "api_key", "count": 43, "pct_of_apps": 43.0}, {"auth_method": "basic", "count": 13, "pct_of_apps": 13.0}, {"auth_method": "other", "count": 4, "pct_of_apps": 4.0}, {"auth_method": "jwt_bearer", "count": 3, "pct_of_apps": 3.0}, {"auth_method": "oauth1", "count": 2, "pct_of_apps": 2.0}, {"auth_method": "aws_sigv4", "count": 1, "pct_of_apps": 1.0}, {"auth_method": "digest", "count": 1, "pct_of_apps": 1.0}, {"auth_method": "hmac_sha256", "count": 1, "pct_of_apps": 1.0}], "multi_auth_count": 73, "multi_auth_percentage": 73.0, "access_distribution": {"self_serve": 81, "gated": 19}, "access_percentages": {"self_serve": 81.0, "gated": 19.0}, "category_access_matrix": {"AI, Research and Media-native": {"gated": 30.0, "self_serve": 70.0}, "CRM and Sales": {"gated": 20.0, "self_serve": 80.0}, "Communications and Messaging": {"gated": 10.0, "self_serve": 90.0}, "Data, SEO and Scraping": {"gated": 30.0, "self_serve": 70.0}, "Developer, Infra and Data Platforms": {"gated": 0.0, "self_serve": 100.0}, "Ecommerce": {"gated": 40.0, "self_serve": 60.0}, "Finance and Fintech": {"gated": 30.0, "self_serve": 70.0}, "Marketing, Ads, Email and Social": {"gated": 20.0, "self_serve": 80.0}, "Productivity and Project Management": {"gated": 0.0, "self_serve": 100.0}, "Support and Helpdesk": {"gated": 10.0, "self_serve": 90.0}}, "buildability_counts": {"ready": 94, "blocked": 6}, "mcp_counts": {"has_mcp": 76, "no_mcp": 24, "sources": {"composio_catalog": 60, "third_party": 15, "official": 1}}, "clusters": {"composio_catalog_ready": {"count": 61, "apps": ["Salesforce", "HubSpot", "Pipedrive", "Attio", "Zoho CRM", "Close", "Zendesk", "Intercom", "Freshdesk", "Front", "Pylon", "Plain", "Help Scout", "Gorgias", "Slack", "Discord", "Telegram", "WhatsApp Business", "Google Ads", "Meta Ads", "LinkedIn Ads", "GoHighLevel", "Mailchimp", "Klaviyo", "Pinterest", "SendGrid", "Shopify", "Gumroad", "Amazon Selling Partner", "DataForSEO", "Ahrefs", "MrScraper", "Apify", "Firecrawl", "Bright Data", "GitHub", "Vercel", "Cloudflare", "Supabase", "Neo4j", "Snowflake", "Datadog", "Sentry", "Notion", "Airtable", "Linear", "Jira", "Asana", "Monday.com", "ClickUp", "Coda", "Harvest", "Stripe", "QuickBooks", "Xero", "Brex", "Ramp", "NotebookLM", "Fathom", "Consensus", "Devin"]}, "easy_wins_self_serve": {"count": 25, "apps": ["Twenty", "Podio", "LiveAgent", "Twilio", "Zoho Cliq", "Lark (Larksuite)", "Pumble", "Vonage", "systeme.io", "Threads (Meta)", "WooCommerce", "BigCommerce", "Magento (Adobe Commerce)", "Ecwid", "Sherlock", "Clay", "Netlify", "MongoDB Atlas", "Smartsheet", "Plaid", "Binance", "Reducto", "higgsfield", "Mermaid CLI", "YouTube Transcript"], "description": "Public REST/GraphQL with instant self-serve API keys/OAuth. Prime candidates for next Composio toolkits."}, "commercial_gated": {"count": 13, "apps": ["Copper", "Gladly", "Aircall", "Google Ads", "LinkedIn Ads", "Squarespace", "Amazon Selling Partner", "SE Ranking", "Ahrefs", "Waterfall.io", "NotebookLM", "Otter AI", "Grain"], "description": "Standard REST APIs but require paid plan or admin toggle for credentials."}, "high_barrier_partner": {"count": 6, "apps": ["DealCloud", "Salesforce Commerce Cloud", "fanbasis", "Paygent Connect", "iPayX", "PitchBook"], "description": "Contact-sales gates, bespoke merchant approval, or closed proprietary interfaces."}}};
+        const audit = {"sample_size": 20, "total_fields_evaluated": 80, "pass1_accuracy": 78.8, "pass2_accuracy": 100.0, "accuracy_delta": 21.2, "field_breakdown": {"auth_methods": {"correct": 16, "total": 20, "accuracy": 80.0}, "self_serve": {"correct": 15, "total": 20, "accuracy": 75.0}, "existing_mcp": {"correct": 15, "total": 20, "accuracy": 75.0}, "buildability": {"correct": 17, "total": 20, "accuracy": 85.0}}, "discrepancies": [{"app_id": 10, "app_name": "DealCloud", "category": "CRM and Sales", "field": "auth_methods", "pass1_value": ["api_key"], "verified_value": ["oauth2"], "correction_reason": "DealCloud uses OAuth2 Client Credentials flow, not plain API key."}, {"app_id": 10, "app_name": "DealCloud", "category": "CRM and Sales", "field": "self_serve", "pass1_value": "self_serve", "verified_value": "gated", "correction_reason": "DealCloud requires enterprise provisioned tenant and Admin Web Service toggle."}, {"app_id": 10, "app_name": "DealCloud", "category": "CRM and Sales", "field": "buildability", "pass1_value": "ready", "verified_value": "blocked", "correction_reason": "Strict enterprise sales gate with no public developer sandbox."}, {"app_id": 20, "app_name": "Gladly", "category": "Support and Helpdesk", "field": "auth_methods", "pass1_value": ["api_key"], "verified_value": ["basic", "token"], "correction_reason": "Gladly uses HTTP Basic Auth (Email + API token), not raw API key."}, {"app_id": 20, "app_name": "Gladly", "category": "Support and Helpdesk", "field": "self_serve", "pass1_value": "self_serve", "verified_value": "gated", "correction_reason": "Requires existing Gladly enterprise seat and API User permission."}, {"app_id": 22, "app_name": "Twilio", "category": "Communications and Messaging", "field": "existing_mcp", "pass1_value": false, "verified_value": true, "correction_reason": "Twilio has third-party / community MCP servers in Model Context Protocol registry."}, {"app_id": 31, "app_name": "Google Ads", "category": "Marketing, Ads, Email and Social", "field": "self_serve", "pass1_value": "self_serve", "verified_value": "gated", "correction_reason": "Google Ads requires Developer Token approval (Basic/Standard access review) before production API calls."}, {"app_id": 50, "app_name": "fanbasis", "category": "Ecommerce", "field": "auth_methods", "pass1_value": ["api_key"], "verified_value": ["other"], "correction_reason": "fanbasis has no public API auth documented (closed creator platform)."}, {"app_id": 50, "app_name": "fanbasis", "category": "Ecommerce", "field": "self_serve", "pass1_value": "self_serve", "verified_value": "gated", "correction_reason": "No self-serve developer portal available."}, {"app_id": 50, "app_name": "fanbasis", "category": "Ecommerce", "field": "buildability", "pass1_value": "ready", "verified_value": "blocked", "correction_reason": "Blocked due to lack of public API surface."}, {"app_id": 58, "app_name": "Sherlock", "category": "Data, SEO and Scraping", "field": "auth_methods", "pass1_value": ["api_key"], "verified_value": ["other"], "correction_reason": "Sherlock is a local Python OSINT script, not a SaaS REST service with API keys."}, {"app_id": 58, "app_name": "Sherlock", "category": "Data, SEO and Scraping", "field": "existing_mcp", "pass1_value": false, "verified_value": true, "correction_reason": "Corrected to match official API documentation: True"}, {"app_id": 63, "app_name": "Netlify", "category": "Developer, Infra and Data Platforms", "field": "existing_mcp", "pass1_value": false, "verified_value": true, "correction_reason": "Netlify has community/third-party MCP tools."}, {"app_id": 79, "app_name": "Smartsheet", "category": "Productivity and Project Management", "field": "existing_mcp", "pass1_value": false, "verified_value": true, "correction_reason": "Smartsheet has existing third-party MCP implementations."}, {"app_id": 90, "app_name": "PitchBook", "category": "Finance and Fintech", "field": "self_serve", "pass1_value": "self_serve", "verified_value": "gated", "correction_reason": "Strict $20k+/yr institutional sales contract gate."}, {"app_id": 90, "app_name": "PitchBook", "category": "Finance and Fintech", "field": "buildability", "pass1_value": "ready", "verified_value": "blocked", "correction_reason": "Blocked for general developer access without commercial license."}, {"app_id": 95, "app_name": "Reducto", "category": "AI, Research and Media-native", "field": "existing_mcp", "pass1_value": false, "verified_value": true, "correction_reason": "Reducto has existing community MCP server for document ingestion."}], "sample_apps": [{"id": 1, "name": "Salesforce", "category": "CRM and Sales", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["oauth2", "jwt_bearer"], "verdict": "ready"}, {"id": 10, "name": "DealCloud", "category": "CRM and Sales", "source": "web_research", "self_serve": "gated", "auth": ["oauth2"], "verdict": "blocked"}, {"id": 11, "name": "Zendesk", "category": "Support and Helpdesk", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["oauth2", "api_key", "basic"], "verdict": "ready"}, {"id": 20, "name": "Gladly", "category": "Support and Helpdesk", "source": "web_research", "self_serve": "gated", "auth": ["basic", "token"], "verdict": "ready"}, {"id": 21, "name": "Slack", "category": "Communications and Messaging", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["oauth2", "token"], "verdict": "ready"}, {"id": 22, "name": "Twilio", "category": "Communications and Messaging", "source": "web_research", "self_serve": "self_serve", "auth": ["basic", "api_key"], "verdict": "ready"}, {"id": 31, "name": "Google Ads", "category": "Marketing, Ads, Email and Social", "source": "composio_catalog", "self_serve": "gated", "auth": ["oauth2"], "verdict": "ready"}, {"id": 37, "name": "systeme.io", "category": "Marketing, Ads, Email and Social", "source": "web_research", "self_serve": "self_serve", "auth": ["api_key"], "verdict": "ready"}, {"id": 41, "name": "Shopify", "category": "Ecommerce", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["oauth2", "token"], "verdict": "ready"}, {"id": 50, "name": "fanbasis", "category": "Ecommerce", "source": "web_research", "self_serve": "gated", "auth": ["other"], "verdict": "blocked"}, {"id": 56, "name": "Firecrawl", "category": "Data, SEO and Scraping", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["token", "api_key"], "verdict": "ready"}, {"id": 58, "name": "Sherlock", "category": "Data, SEO and Scraping", "source": "web_research", "self_serve": "self_serve", "auth": ["other"], "verdict": "ready"}, {"id": 61, "name": "GitHub", "category": "Developer, Infra and Data Platforms", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["oauth2", "token"], "verdict": "ready"}, {"id": 63, "name": "Netlify", "category": "Developer, Infra and Data Platforms", "source": "web_research", "self_serve": "self_serve", "auth": ["token", "oauth2"], "verdict": "ready"}, {"id": 73, "name": "Linear", "category": "Productivity and Project Management", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["oauth2", "api_key"], "verdict": "ready"}, {"id": 79, "name": "Smartsheet", "category": "Productivity and Project Management", "source": "web_research", "self_serve": "self_serve", "auth": ["token", "oauth2"], "verdict": "ready"}, {"id": 81, "name": "Stripe", "category": "Finance and Fintech", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["api_key", "oauth2"], "verdict": "ready"}, {"id": 90, "name": "PitchBook", "category": "Finance and Fintech", "source": "web_research", "self_serve": "gated", "auth": ["token", "api_key"], "verdict": "blocked"}, {"id": 96, "name": "Devin", "category": "AI, Research and Media-native", "source": "composio_catalog", "self_serve": "self_serve", "auth": ["token", "api_key"], "verdict": "ready"}, {"id": 95, "name": "Reducto", "category": "AI, Research and Media-native", "source": "web_research", "self_serve": "self_serve", "auth": ["token", "api_key"], "verdict": "ready"}]};
+
+        let currentRows = [...raw];
+        let currentTab = 'all';
+        let sortCol = 0;
+        let sortAsc = true;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable(currentRows);
+            renderAudit();
+            initCharts();
+        });
+
+        function renderTable(data) {
+            const tbody = document.getElementById('matrixBody');
+            tbody.innerHTML = '';
+            document.getElementById('rowCounter').textContent = `Showing ${data.length} of 100`;
+
+            data.forEach(app => {
+                const tr = document.createElement('tr');
+                tr.onclick = (e) => {
+                    if (e.target.tagName !== 'A') toggleDrawer(app.app_id);
+                };
+
+                const srcTag = app.data_source === 'composio_catalog'
+                    ? '<span class="source-pill src-catalog">COMPOSIO</span>'
+                    : '<span class="source-pill src-web">WEB_DOCS</span>';
+
+                const authHtml = app.auth_methods.map(a => `<span class="tag-auth">${a.toUpperCase()}</span>`).join('');
+                
+                const accHtml = app.self_serve === 'self_serve'
+                    ? '<span class="status-tag st-self">[SELF-SERVE]</span>'
+                    : '<span class="status-tag st-gated">[GATED]</span>';
+
+                const bldHtml = app.buildability === 'ready'
+                    ? '<span class="status-tag st-ready">[READY]</span>'
+                    : '<span class="status-tag st-blocked">[BLOCKED]</span>';
+
+                const mcpHtml = app.existing_mcp
+                    ? '<span style="color:var(--green); font-weight:700;">YES</span>'
+                    : '<span style="color:var(--text-muted);">-</span>';
+
+                const docUrl = app.evidence_urls && app.evidence_urls.length > 0 ? app.evidence_urls[0] : '#';
+
+                tr.innerHTML = `
+                    <td style="color:var(--text-muted); font-size:0.72rem;">${app.app_id}</td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:0.4rem; font-weight:700; color:#fff;">
+                            ${app.app_name}
+                            ${srcTag}
+                        </div>
+                    </td>
+                    <td style="color:var(--text-secondary); font-size:0.75rem;">${app.category}</td>
+                    <td>${authHtml}</td>
+                    <td>${accHtml}</td>
+                    <td>${mcpHtml}</td>
+                    <td>${bldHtml}</td>
+                    <td><a href="${docUrl}" target="_blank" rel="noopener" class="doc-link">DOCS &#8599;</a></td>
+                `;
+                tbody.appendChild(tr);
+
+                // Hidden drawer
+                const dTr = document.createElement('tr');
+                dTr.id = `drawer-${app.app_id}`;
+                dTr.style.display = 'none';
+
+                const snippet = app.composio_slug 
+                    ? `from composio import ComposioToolSet\ntoolset = ComposioToolSet()\ntools = toolset.get_tools(apps=['${app.composio_slug}'])`
+                    : `# Toolkit build target for Composio Product Ops sprint`;
+
+                dTr.innerHTML = `
+                    <td colspan="8" style="padding:0;">
+                        <div class="drawer">
+                            <div class="drawer-grid">
+                                <div class="drawer-item">
+                                    <strong>DESCRIPTION</strong>
+                                    <p>${app.description}</p>
+                                </div>
+                                <div class="drawer-item">
+                                    <strong>API SURFACE &amp; TOOLS</strong>
+                                    <p>${app.api_surface}</p>
+                                </div>
+                                <div class="drawer-item">
+                                    <strong>ACCESS DETAILS</strong>
+                                    <p>${app.gate_reason ? app.gate_reason : 'Instant free self-serve developer tier available'}</p>
+                                </div>
+                                <div class="drawer-item">
+                                    <strong>BUILDABILITY VERDICT</strong>
+                                    <p>${app.blocker ? '<span style="color:var(--red);">' + app.blocker + '</span>' : '<span style="color:var(--green);">Ready for agent toolkit creation</span>'}</p>
+                                </div>
+                                <div class="drawer-item" style="grid-column: 1 / -1;">
+                                    <strong>COMPOSIO INTEGRATION SNIPPET</strong>
+                                    <div class="code-box">${snippet}</div>
+                                </div>
+                                <div class="drawer-item" style="grid-column: 1 / -1;">
+                                    <strong>PRIMARY EVIDENCE URLS</strong>
+                                    <p>${app.evidence_urls.map(u => `<a href="${u}" target="_blank" rel="noopener" class="doc-link" style="margin-right:1rem;">${u} &#8599;</a>`).join('')}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(dTr);
+            });
+        }
+
+        function toggleDrawer(id) {
+            const el = document.getElementById(`drawer-${id}`);
+            if (el) {
+                el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
+            }
+        }
+
+        function renderAudit() {
+            const tbody = document.getElementById('auditBody');
+            tbody.innerHTML = '';
+            audit.discrepancies.forEach(d => {
+                const tr = document.createElement('tr');
+                const p1 = Array.isArray(d.pass1_value) ? d.pass1_value.join(', ') : d.pass1_value;
+                const p2 = Array.isArray(d.verified_value) ? d.verified_value.join(', ') : d.verified_value;
+
+                tr.innerHTML = `
+                    <td style="font-weight:700; color:#fff;">${d.app_name}</td>
+                    <td style="color:var(--text-secondary);">${d.category}</td>
+                    <td><code>${d.field}</code></td>
+                    <td><span class="p1-bad">${p1}</span></td>
+                    <td><span class="p2-good">${p2}</span></td>
+                    <td style="color:#d1d5db;">${d.correction_reason}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function setTab(tab, btn) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const cat = document.getElementById('catSelect').value;
+            const acc = document.getElementById('accessSelect').value;
+            const bld = document.getElementById('buildSelect').value;
+
+            currentRows = raw.filter(item => {
+                const matchQ = !q || 
+                    item.app_name.toLowerCase().includes(q) ||
+                    item.description.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
+                    (item.blocker && item.blocker.toLowerCase().includes(q)) ||
+                    item.auth_methods.some(a => a.toLowerCase().includes(q));
+
+                const matchCat = !cat || item.category === cat;
+                const matchAcc = !acc || item.self_serve === acc;
+                const matchBld = !bld || item.buildability === bld;
+
+                let matchTab = true;
+                if (currentTab === 'composio') matchTab = item.data_source === 'composio_catalog';
+                else if (currentTab === 'easy_wins') matchTab = item.data_source === 'web_research' && item.self_serve === 'self_serve' && item.buildability === 'ready';
+                else if (currentTab === 'gated') matchTab = item.self_serve === 'gated' && item.buildability === 'ready';
+                else if (currentTab === 'blocked') matchTab = item.buildability === 'blocked';
+
+                return matchQ && matchCat && matchAcc && matchBld && matchTab;
+            });
+
+            renderTable(currentRows);
+        }
+
+        function sortTable(col) {
+            if (sortCol === col) sortAsc = !sortAsc;
+            else { sortCol = col; sortAsc = true; }
+
+            currentRows.sort((a, b) => {
+                let vA, vB;
+                if (col === 0) { vA = a.app_id; vB = b.app_id; }
+                else if (col === 1) { vA = a.app_name.toLowerCase(); vB = b.app_name.toLowerCase(); }
+                else if (col === 2) { vA = a.category.toLowerCase(); vB = b.category.toLowerCase(); }
+                else if (col === 3) { vA = a.auth_methods.join(','); vB = b.auth_methods.join(','); }
+                else if (col === 4) { vA = a.self_serve; vB = b.self_serve; }
+                else if (col === 5) { vA = a.existing_mcp ? 1 : 0; vB = b.existing_mcp ? 1 : 0; }
+                else if (col === 6) { vA = a.buildability; vB = b.buildability; }
+
+                if (vA < vB) return sortAsc ? -1 : 1;
+                if (vA > vB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            renderTable(currentRows);
+        }
+
+        function initCharts() {
+            Chart.defaults.color = '#8e95a2';
+            Chart.defaults.font.family = "'Roboto Mono', monospace";
+            Chart.defaults.font.size = 11;
+
+            // 1. Auth Chart
+            new Chart(document.getElementById('authChart'), {
+                type: 'bar',
+                data: {
+                    labels: stats.auth_distribution.map(a => a.auth_method.toUpperCase()),
+                    datasets: [{
+                        data: stats.auth_distribution.map(a => a.count),
+                        backgroundColor: '#22c55e',
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#1a1d24' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 2. Category Access
+            const catLabels = Object.keys(stats.category_access_matrix);
+            new Chart(document.getElementById('categoryChart'), {
+                type: 'bar',
+                data: {
+                    labels: catLabels.map(l => l.length > 18 ? l.substring(0, 16) + '..' : l),
+                    datasets: [
+                        { label: '% SELF-SERVE', data: catLabels.map(c => stats.category_access_matrix[c].self_serve), backgroundColor: '#22c55e' },
+                        { label: '% GATED', data: catLabels.map(c => stats.category_access_matrix[c].gated), backgroundColor: '#f59e0b' }
+                    ]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: {
+                        x: { stacked: true, max: 100, grid: { color: '#1a1d24' } },
+                        y: { stacked: true, grid: { display: false } }
+                    }
+                }
+            });
+
+            // 3. Buildability
+            new Chart(document.getElementById('buildChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['READY (94)', 'BLOCKED (6)'],
+                    datasets: [{
+                        data: [94, 6],
+                        backgroundColor: ['#22c55e', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    cutout: '75%'
+                }
+            });
+
+            // 4. MCP
+            new Chart(document.getElementById('mcpChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['COMPOSIO (61)', '3RD-PARTY (15)', 'NONE (24)'],
+                    datasets: [{
+                        data: [61, 15, 24],
+                        backgroundColor: ['#22c55e', '#3b82f6', '#22262e'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    cutout: '75%'
+                }
+            });
+        }
+
+        function exportJSON() {
+            const str = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(currentRows, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute("href", str);
+            a.setAttribute("download", "composio_100_apps.json");
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function exportCSV() {
+            const headers = ["app_id","app_name","category","description","auth_methods","self_serve","gate_reason","api_surface","existing_mcp","mcp_source","buildability","blocker","data_source","evidence_urls"];
+            let csv = headers.join(",") + "\n";
+            currentRows.forEach(r => {
+                const row = [
+                    r.app_id,
+                    `"${r.app_name.replace(/"/g, '""')}"`,
+                    `"${r.category.replace(/"/g, '""')}"`,
+                    `"${r.auth_methods.join('; ')}"`,
+                    r.self_serve,
+                    `"${(r.gate_reason || '').replace(/"/g, '""')}"`,
+                    `"${r.api_surface.replace(/"/g, '""')}"`,
+                    r.existing_mcp,
+                    r.mcp_source || '',
+                    r.buildability,
+                    `"${(r.blocker || '').replace(/"/g, '""')}"`,
+                    r.data_source,
+                    `"${r.evidence_urls.join('; ')}"`
+                ];
+                csv += row.join(",") + "\n";
+            });
+            const str = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+            const a = document.createElement('a');
+            a.setAttribute("href", str);
+            a.setAttribute("download", "composio_100_apps.csv");
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+    </script>
+</body>
+</html>
